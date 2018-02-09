@@ -267,3 +267,63 @@ Recordar el **DNS name**:
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/1qvqs7equ9fyqfp/efs_17.png?dl=0" alt="efs10" heigth="500" width="500">
 </p>
+
+# 6. Política para asociar una Elastic IP.
+
+Seleccionar servicio IAM:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ih2agn048uacwtl/policy_1.png?dl=0" alt="poli_elip1" heigth="500" width="500">
+</p>
+
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/vlxwpfdov95pg2b/policy_2.png?dl=0" alt="poli_elip2" heigth="500" width="500">
+</p>
+
+
+Seleccionar Policies y observar que IAM no depende de regiones:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/tqganmyyko67onj/policy_4.png?dl=0" alt="poli_elip3" heigth="500" width="500">
+</p>
+
+Seleccionar Roles y Create New Role:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/lhlb7azgdnyeoxl/role_3.png?dl=0" alt="attach2" heigth="500" width="500">
+</p>
+
+Seleccionar Amazon EC2:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/7n4sqc4ybmhkb5q/role_4.png?dl=0" alt="attach3" heigth="500" width="500">
+</p>
+
+Dar click en Attach Policy y seleccionar AmazonEC2FullAccess y AmazonEC2RoleforSSM:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/q8hdhkv8gjpg0cd/role_10.png?dl=0" alt="attach8" heigth="500" width="500">
+</p>
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/8bb1bd1d7k004sv/role_11.png?dl=0" alt="attach9" heigth="500" width="500">
+</p>
+
+Llenar campos:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/zijxsn09e0ym4w0/role_7.png?dl=0" alt="attach5" heigth="500" width="500">
+</p>
+
+dar Create role y seleccionar el role creado en la pantalla:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/nzb6ox28zwm08ts/role_8.png?dl=0" alt="attach6" heigth="500" width="500">
+</p>
+
+Tenemos un Summary:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/0lrha8fbdjoxa4a/role_9.png?dl=0" alt="attach7" heigth="500" width="500">
+</p>
