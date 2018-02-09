@@ -447,11 +447,51 @@ Dar Review and Launch:
 https://dl.dropboxusercontent.com/s/lnkxqmh1zb0uffs/1_create_ami_10.png?dl=0" alt="createimage10" heigth="500" width="500">
 </p>
 
-Damos Review y luego create launch configuration y aparecerá la siguiente pantalla en la que elegimos la key pair y damos check en la caja:
+Damos Review y luego create launch configuration y aparecerá la siguiente pantalla en la que elegimos la key pair y damos check en la caja y launch instance:
 
 <p align="center">
-<img src="https://dl.dropboxusercontent.com/s/6veuoqza0dsjxi6/2_autoscaling_9b.png?dl=0" alt="createimage11" heigth="500" width="500">
+<img src="https://dl.dropboxusercontent.com/s/dcbsxu3rfbma695/1_create_ami_11b.png?dl=0" alt="createimage11" heigth="500" width="500">
 </p>
+
+Seleccionar el Public DNS de esta instancia para conectarse a ella:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/atijmmokdccuwip/1_create_ami_14.png?dl=0" alt="createimage12" heigth="500" width="500">
+</p>
+
+(Recordar que es necesario el tutorial-key.pem y que tenga un chmod 400)
+
+```
+$ssh -i tutorial-key.pem ubuntu@<public DNS>
+```
+Debería de aparecer una pantalla en la terminal similar a la siguiente:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/d6fbtjl65op9z5r/1_create_ami_16.png?dl=0" alt="createimage13" heigth="500" width="500">
+</p>
+
+Podemos ejecutar el siguiente comando:
+
+```
+$tail -f /var/log/cloud-init-output.log
+```
+
+y esperar a su finalización:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/z03gpjcy87ft3cn/1_create_ami_19.png?dl=0" alt="createimage14" heigth="500" width="500">
+</p>
+
+
+
+
+
+
+
+
+
+
+
 
 
 
