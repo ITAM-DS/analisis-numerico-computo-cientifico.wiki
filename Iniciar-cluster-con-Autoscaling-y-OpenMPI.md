@@ -226,7 +226,7 @@ En el mount targets elegimos security_group_tutorial para ambas subnets:
 <img src="https://dl.dropboxusercontent.com/s/0t9yykjd6l1teki/efs_8.png?dl=0" alt="efs4" heigth="500" width="500">
 </p>
 
-Configuraciones adicionales: 
+Configuraciones adicionales: **(el max I/O no es necesario para propósitos de este tutorial, pero es una opción útil para producción)**
 
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/1h21vme9gweqynu/efs_10.png?dl=0" alt="efs5" heigth="500" width="500">
@@ -382,7 +382,7 @@ Llenar los campos con la siguiente información (el tutorial se hizo en diferent
 <img src="https://dl.dropboxusercontent.com/s/2fis6rddhx8absi/1_create_ami_5.png?dl=0" alt="createimage5" heigth="500" width="500">
 </p>
 
-Desplazarse en esa misma página hacia abajo, a la sección de Advanced Details y colocar en User Data lo siguiente: **(Modificar las variables de region, dns_efs, name_instance de acuerdo al caso de cada persona)**
+Desplazarse en esa misma página hacia abajo, a la sección de Advanced Details y colocar en User Data lo siguiente: **(modificar las variables de region, dns_efs, name_instance de acuerdo al caso de cada persona)**
 
 ```
 #!/bin/bash
@@ -548,7 +548,7 @@ Elegir AMI de OpenMPI que se creó en el paso 6:
 <img src="https://dl.dropboxusercontent.com/s/56e9q3dt4azmf27/2_autoscaling_2.png?dl=0" alt="launchnodos11" heigth="500" width="500">
 </p>
 
-Usamos máquinas **t2.medium** para los nodos:
+Usamos máquinas **t2.medium** para los nodos: (pero puede ser diferente tipo)
 
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/g32f83cxgsghofx/2_autoscaling_3.png?dl=0" alt="launchnodos12" heigth="500" width="500">
@@ -627,7 +627,7 @@ Dejamos el default en el paso 3:
 <img src="https://dl.dropboxusercontent.com/s/b6c483li4vd7932/autoscaling_group_4.png?dl=0" alt="groupnodos4" heigth="500" width="500">
 </p>
 
-En el paso 4 llenamos las celdas con la siguiente información:
+En el paso 4 llenamos las celdas con la siguiente información: **Key** es **Type** y **Value** es **ompi_node**
 
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/7yz30omonxgkp5g/2_autoscaling_14.png?dl=0" alt="groupnodos5" heigth="500" width="500">
@@ -682,7 +682,31 @@ Seleccionamos AWS Run Shell Script:
 <img src="https://dl.dropboxusercontent.com/s/ctsnwoz0whikakf/3_rcmmd_3.png?dl=0" alt="groupnodos13" heigth="500" width="500">
 </p>
 
-Elegimos una instancia (cualquiera), colocar 1 en Execute y lo siguiente:
+Elegimos una instancia (cualquiera), colocar **1 en Execute** y lo siguiente en commands: 
+
+**(modificar las variables de key_pem, region, name_instance, type_value de acuerdo al caso de cada persona)**
+
+**La variable type_value es el Tag que se utilizó en la configuración del Autoscaling group, Key, Value**
+
+```
+#!/bin/bash
+export key_pem=tutorial-key.pem
+region=us-west-2
+name_instance=tutorial-master
+type_value=ompi_node
+export slots=1
+INSTANCE_ID=$(curl -s http://169.254.169.254/latest/meta-data/instance-id)
+PUBLIC_IP=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)
+aws ec2 create-tags --resources $INSTANCE_ID --tag Key=Name,Value=$name_instance-$PUBLIC_IP --region=$region
+aws ec2 describe-instances --region=$region --filter Name=tag:Type,Values=$type_value --query 'Reservations[].Instances[].PrivateDnsName' |grep compute| cut -d'"' -f2|grep -v $(hostname) > /carpeta_compartida/openmpi/private_ips_nodes.txt
+touch /home/ubuntu/.ssh/config
+private_ip_master=$(hostname).$region.compute.internal
+echo -e "Host master\nHostname $private_ip_master\nUser ubuntu\nIdentityFile /home/ubuntu/$key_pem\nStrictHostKeyChecking no" > /home/ubuntu/.ssh/config
+echo -e "master slots=$slots" > /carpeta_compartida/openmpi/hosts
+/bin/bash -c 'count=1;slots=$slots;key_pem=$key_pem;for ip in $(cat /carpeta_compartida/openmpi/private_ips_nodes.txt);do echo -e "Host nodo$(echo $count)\nHostname $ip\nUser ubuntu\nIdentityFile /home/ubuntu/$(echo $key_pem)\nStrictHostKeyChecking no" >> /home/ubuntu/.ssh/config;echo "nodo$(echo $count) slots=$slots" >> /carpeta_compartida/openmpi/hosts;((count++));done'
+
+
+```
 
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/nbd17d1xcditwo8/3_rcmmd_5.png?dl=0" alt="groupnodos13" heigth="500" width="500">
