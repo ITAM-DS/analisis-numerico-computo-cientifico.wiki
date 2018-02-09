@@ -382,12 +382,12 @@ Llenar los campos con la siguiente información (el tutorial se hizo en diferent
 <img src="https://dl.dropboxusercontent.com/s/2fis6rddhx8absi/1_create_ami_5.png?dl=0" alt="createimage5" heigth="500" width="500">
 </p>
 
-Desplazarse en esa misma página hacia abajo, a la sección de Advanced Details y colocar en User Data lo siguiente:
+Desplazarse en esa misma página hacia abajo, a la sección de Advanced Details y colocar en User Data lo siguiente: **(Modificar las variables de region, dns_efs, name_instance de acuerdo al caso de cada persona)**
 
 ```
 #!/bin/bash
 region=us-west-2
-name_instance=conabio-node
+name_instance=tutorial-node
 dns_efs=fs-f239925b.efs.us-west-2.amazonaws.com
 apt-get update
 apt-get install -y awscli nfs-common openssh-server git htop build-essential nano
@@ -562,13 +562,13 @@ En el paso 3 llenamos las celdas con la siguiente información:
 
 En Advanced Details colocamos lo siguiente para el **User data**:
 
-(Modificar las variables de **region**, **dns_efs**, **name_instance** de acuerdo al caso de cada persona)
+**(Modificar las variables de region, dns_efs, name_instance de acuerdo al caso de cada persona)**
 
 ```
 #!/bin/bash
 region=us-west-2
 dns_efs=fs-b29d3c1b.efs.us-west-2.amazonaws.com
-name_instance=conabio-node
+name_instance=tutorial-node
 apt-get update
 mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 $dns_efs:/ /carpeta_compartida
 INSTANCE_ID=$(curl -s http://169.254.169.254/latest/meta-data/instance-id)
