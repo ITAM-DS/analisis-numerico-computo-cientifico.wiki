@@ -187,19 +187,10 @@ Entramos a la página: checkip.amazonaws.com para ver nuestra IP y añadirla a l
 <img src="https://dl.dropboxusercontent.com/s/ephk7z8uejdckdk/sg_9.png?dl=0" alt="sg8" heigth="500" width="500">
 </p>
 
-Añadimos valores:
+Añadimos valores hasta tener la tabla:
 
 <p align="center">
-<img src="https://dl.dropboxusercontent.com/s/vuhg24qyicshy15/sg_10.png?dl=0" alt="sg9" heigth="500" width="500">
-</p>
-
-
-<p align="center">
-<img src="https://dl.dropboxusercontent.com/s/dg26ck31ggemt4t/sg_11.png?dl=0" alt="sg10" heigth="500" width="500">
-</p>
-
-<p align="center">
-<img src="https://dl.dropboxusercontent.com/s/mp54bqcc3izxd99/sg_12.png?dl=0" alt="sg11" heigth="500" width="500">
+<img src="https://dl.dropboxusercontent.com/s/jtcvy0i3i5tu7xg/security_groups_openmpi.png?dl=0" alt="sg11" heigth="500" width="500">
 </p>
 
 En Outbund Rules revisar que se tenga:
