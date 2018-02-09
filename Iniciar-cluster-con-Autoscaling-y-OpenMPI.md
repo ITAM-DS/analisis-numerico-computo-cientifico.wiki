@@ -354,6 +354,40 @@ Crear una carpeta tutorial_aws en la máquina local y poner el archivo tutorial_
 
 Ir a Instances, launch instance:
 
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/s5asusukv0ldred/1_create_ami_1.png?dl=0" alt="createimage1" heigth="500" width="500">
+</p>
+
+Seleccionar Ubuntu 16.04:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/tqxvzjufv9uvje7/1_create_ami_2.png?dl=0" alt="createimage2" heigth="500" width="500">
+</p>
+
+Elegir instancia tipo t2.micro:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/xown850ad2ree50/1_create_ami_3.png?dl=0" alt="createimage3" heigth="500" width="500">
+</p>
+
+
+Llenar los campos con la siguiente información (el tutorial se hizo en diferentes tiempos, por ello aparece un nombre de vpc, subnet y role diferentes, usar los que fueron creados en los pasos anteriores)
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/y65xku1jsx3zxsz/1_create_ami_4.png?dl=0" alt="createimage4" heigth="500" width="500">
+</p>
+
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/2fis6rddhx8absi/1_create_ami_5.png?dl=0" alt="createimage5" heigth="500" width="500">
+</p>
+
+
+
+
+
+
+
 
 
 ## 6.3 Crear nodos de OpenMPI
