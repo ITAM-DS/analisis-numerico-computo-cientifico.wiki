@@ -281,13 +281,6 @@ Seleccionar servicio IAM:
 <img src="https://dl.dropboxusercontent.com/s/vlxwpfdov95pg2b/policy_2.png?dl=0" alt="poli_elip2" heigth="500" width="500">
 </p>
 
-
-Seleccionar Policies y observar que IAM no depende de regiones:
-
-<p align="center">
-<img src="https://dl.dropboxusercontent.com/s/tqganmyyko67onj/policy_4.png?dl=0" alt="poli_elip3" heigth="500" width="500">
-</p>
-
 Seleccionar Roles y Create New Role:
 
 <p align="center">
