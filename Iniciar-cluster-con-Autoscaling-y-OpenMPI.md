@@ -314,6 +314,8 @@ dar Create role
 
 # 7. AutoScaling. 
 
+## 7.1 Crear una key-pair para conectarse a las instancias
+
 Ir a servicio EC2:
 
 <p align="center">
@@ -356,6 +358,15 @@ Crear una carpeta tutorial_aws en la máquina local y poner el archivo tutorial_
 <img src="https://dl.dropboxusercontent.com/s/gh4peqksfxggiq9/autoscaling_launch_7.png?dl=0" alt="launchnodos7" heigth="500" width="500">
 </p>
 
+
+## 7.2 Crear imagen de OpenMPI
+
+Ir a Instances, launch instance:
+
+
+
+## 7.3 Crear nodos de OpenMPI
+
 Ir al servicio de Autoscaling de Launch Configurations:
 
 <p align="center">
@@ -368,7 +379,7 @@ Dar Create Autoscaling Group:
 <img src="https://dl.dropboxusercontent.com/s/qrlfh8j4su7731q/autoscaling_launch_10.png?dl=0" alt="launchnodos9" heigth="500" width="500">
 </p>
 
-## 7.1 Crear un Launch Configuration para los nodos de trabajo.
+## 7.3.1 Crear un Launch Configuration para los nodos de trabajo.
 
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/9nsx4wcocjhv6sp/autoscaling_launch_11.png?dl=0" alt="launchnodos10" heigth="500" width="500">
@@ -380,3 +391,32 @@ Elegir AMI de Ubuntu 16.04
 <img src="https://dl.dropboxusercontent.com/s/ffvas35f577xgnf/10_ubuntu_ami_aws.png?dl=0" alt="launchnodos11" heigth="500" width="500">
 </p>
 
+Usamos máquinas **t2.small** para los nodos:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/u38fsz349l1rjyr/autoscaling_launch_13.png?dl=0" alt="launchnodos12" heigth="500" width="500">
+</p>
+
+En el paso 3 llenamos las celdas con la siguiente información:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/b0uvwgs9982ez8w/autoscaling_launch_14.png?dl=0" alt="launchnodos13" heigth="500" width="500">
+</p>
+
+En Advanced Details colocamos lo siguiente para el **User data**:
+
+(Modificar las variables de **region**, **dns_efs**, **name_instance** de acuerdo al caso de cada persona)
+
+```
+#!/bin/bash
+region=us-west-2
+dns_efs=fs-f239925b.efs.us-west-2.amazonaws.com
+name_instance=conabio-node
+apt-get update
+mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 $dns_efs:/ /carpeta_compartida
+INSTANCE_ID=$(curl -s http://169.254.169.254/latest/meta-data/instance-id)
+PUBLIC_IP=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)
+aws ec2 create-tags --resources $INSTANCE_ID --tag Key=Name,Value=$name_instance-$PUBLIC_IP --region=$region
+service ssh start
+chmod -R gou+wrx /carpeta_compartida
+```
