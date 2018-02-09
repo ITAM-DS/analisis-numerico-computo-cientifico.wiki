@@ -268,7 +268,7 @@ Recordar el **DNS name**:
 <img src="https://dl.dropboxusercontent.com/s/1qvqs7equ9fyqfp/efs_17.png?dl=0" alt="efs10" heigth="500" width="500">
 </p>
 
-# 6. Política para asociar una Elastic IP.
+# 5. Role y políticas
 
 Seleccionar servicio IAM:
 
@@ -306,9 +306,6 @@ Dar click en Attach Policy y seleccionar AmazonEC2FullAccess y AmazonEC2RoleforS
 <img src="https://dl.dropboxusercontent.com/s/q8hdhkv8gjpg0cd/role_10.png?dl=0" alt="attach8" heigth="500" width="500">
 </p>
 
-<p align="center">
-<img src="https://dl.dropboxusercontent.com/s/8bb1bd1d7k004sv/role_11.png?dl=0" alt="attach9" heigth="500" width="500">
-</p>
 
 Llenar campos:
 
@@ -316,14 +313,10 @@ Llenar campos:
 <img src="https://dl.dropboxusercontent.com/s/zijxsn09e0ym4w0/role_7.png?dl=0" alt="attach5" heigth="500" width="500">
 </p>
 
-dar Create role y seleccionar el role creado en la pantalla:
+dar Create role 
 
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/nzb6ox28zwm08ts/role_8.png?dl=0" alt="attach6" heigth="500" width="500">
 </p>
 
-Tenemos un Summary:
 
-<p align="center">
-<img src="https://dl.dropboxusercontent.com/s/0lrha8fbdjoxa4a/role_9.png?dl=0" alt="attach7" heigth="500" width="500">
-</p>
