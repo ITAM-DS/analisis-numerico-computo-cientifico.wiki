@@ -510,6 +510,22 @@ Elegimos en EC2 el servicio:
 </p>
 
 
+Seleccionamos AWS Run Shell Script:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ctsnwoz0whikakf/3_rcmmd_3.png?dl=0" alt="groupnodos13" heigth="500" width="500">
+</p>
+
+Elegimos una instancia (cualquiera), colocar 1 en Execute y lo siguiente:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/nbd17d1xcditwo8/3_rcmmd_5.png?dl=0" alt="groupnodos13" heigth="500" width="500">
+</p>
+
+
+
+
+
 
 
 
