@@ -382,7 +382,76 @@ Llenar los campos con la siguiente información (el tutorial se hizo en diferent
 <img src="https://dl.dropboxusercontent.com/s/2fis6rddhx8absi/1_create_ami_5.png?dl=0" alt="createimage5" heigth="500" width="500">
 </p>
 
+Desplazarse en esa misma página hacia abajo, a la sección de Advanced Details y colocar en User Data lo siguiente:
 
+```
+#!/bin/bash
+region=us-west-2
+name_instance=conabio-node
+dns_efs=fs-f239925b.efs.us-west-2.amazonaws.com
+apt-get update
+apt-get install -y awscli nfs-common openssh-server git htop build-essential nano
+pushd /tmp
+wget https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/debian_amd64/amazon-ssm-agent.deb
+dpkg -i amazon-ssm-agent.deb
+popd
+systemctl enable amazon-ssm-agent
+mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 $dns_efs:/ /carpeta_compartida
+INSTANCE_ID=$(curl -s http://169.254.169.254/latest/meta-data/instance-id)
+PUBLIC_IP=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)
+aws ec2 create-tags --resources $INSTANCE_ID --tag Key=Name,Value=$name_instance-$PUBLIC_IP --region=$region
+service ssh start
+file_ompi=$(wget https://www.open-mpi.org/software/ompi/v3.0/downloads/ -q -O -|grep -m 1 .tar.gz|sed -n 's/.*"\(openmpi.*\)".*/\1/;p')
+dir_ompi=$(basename -s ".tar.gz" $file_ompi)
+mkdir -p /carpeta_compartida/openmpi/
+#OPENMPI:
+if [ ! -d "/home/ubuntu/openmpi/$dir_ompi" ]; then 
+mkdir -p /home/ubuntu/openmpi
+wget https://www.open-mpi.org/software/ompi/v3.0/downloads/$file_ompi -P /home/ubuntu/openmpi
+cd /home/ubuntu/openmpi && tar -xzvf $file_ompi
+fi
+#Installation for every node:
+cd /home/ubuntu/openmpi/$dir_ompi && ./configure --prefix=/home/ubuntu/openmpi/$dir_ompi -with-sge && make all install
+echo PATH=/home/ubuntu/openmpi/$dir_ompi/bin:$PATH >> /home/ubuntu/.profile
+echo LD_LIBRARY_PATH=/home/ubuntu/openmpi/$dir_ompi/lib:$LD_LIBRARY_PATH >> /home/ubuntu/.profile
+chmod -R gou+wrx /carpeta_compartida
+```
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/3uqc3erv9greeqk/1_create_ami_6.png?dl=0" alt="createimage6" heigth="500" width="500">
+</p>
+
+Dar Next y elegir 15 gb de size:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/z5osbddj3u1y78y/1_create_ami_7.png?dl=0" alt="createimage7" heigth="500" width="500">
+</p>
+
+Dar Next y se puede crear un Tag con la información siguiente (esto no es necesario, pero ayuda a identificar a la instancia)
+
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/6gsqoklwqpvnmcm/1_create_ami_8.png?dl=0" alt="createimage8" heigth="500" width="500">
+</p>
+
+Elegimos el security group creado:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/22ktwlnqzn9psk2/2_autoscaling_7b.png?dl=0" alt="createimage9" heigth="500" width="500">
+</p>
+
+Dar Review and Launch:
+
+<p align="center">
+<img src="
+https://dl.dropboxusercontent.com/s/lnkxqmh1zb0uffs/1_create_ami_10.png?dl=0" alt="createimage10" heigth="500" width="500">
+</p>
+
+Damos Review y luego create launch configuration y aparecerá la siguiente pantalla en la que elegimos la key pair y damos check en la caja:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/6veuoqza0dsjxi6/2_autoscaling_9b.png?dl=0" alt="createimage11" heigth="500" width="500">
+</p>
 
 
 
