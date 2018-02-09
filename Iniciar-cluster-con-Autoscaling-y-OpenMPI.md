@@ -501,7 +501,7 @@ Podemos seleccionar una de ellas para ver sus características:
 
 Si queremos hacer un login a esta instancia, recordamos la Ipv4 DNS pública y damos click en el botón de Connect para desde una terminal hacer chmod y ssh.
 
-# 7 RunCommand
+# 7.RunCommand
 
 Elegimos en EC2 el servicio:
 
