@@ -466,3 +466,51 @@ En el paso 4 llenamos las celdas con la siguiente información:
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/7yz30omonxgkp5g/2_autoscaling_14.png?dl=0" alt="groupnodos5" heigth="500" width="500">
 </p>
+
+Damos Review, Create Auto Scaling group:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/rurbd4vq5jkw2r8/autoscaling_group_7.png?dl=0" alt="groupnodos7" heigth="500" width="500">
+</p>
+
+
+Si quisiéramos modificar el número de instancias damos en Edit y modificamos los valores en Desired, Min o Max; el valor de Desired es el número de instancias que se levantarán:
+
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ejlp3a033lv06s4/autoscaling_group_10.png?dl=0" alt="groupnodos10" heigth="500" width="500">
+</p>
+
+Elegimos Instances en las opciones del lado izquierdo de EC2:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/96l3lwd9w8fa81e/autoscaling_group_11.png?dl=0" alt="groupnodos11" heigth="500" width="500">
+</p>
+
+Y observamos que tenemos 3 instancias corriendo:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/17kpikg37zwd8hf/autoscaling_group_12.png?dl=0" alt="groupnodos12" heigth="500" width="500">
+</p>
+
+Podemos seleccionar una de ellas para ver sus características:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/oyoxxhwb168kpco/autoscaling_group_13.png?dl=0" alt="groupnodos13" heigth="500" width="500">
+</p>
+
+Si queremos hacer un login a esta instancia, recordamos la Ipv4 DNS pública y damos click en el botón de Connect para desde una terminal hacer chmod y ssh.
+
+# 9 RunCommand
+
+Elegimos en EC2 el servicio:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/yurupziia2c9v4f/3_rcmmd_2.png?dl=0" alt="groupnodos13" heigth="500" width="500">
+</p>
+
+
+
+
+
+
