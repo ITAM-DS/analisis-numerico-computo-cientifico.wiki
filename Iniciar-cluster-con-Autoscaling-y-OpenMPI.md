@@ -482,20 +482,43 @@ y esperar a su finalización:
 <img src="https://dl.dropboxusercontent.com/s/z03gpjcy87ft3cn/1_create_ami_19.png?dl=0" alt="createimage14" heigth="500" width="500">
 </p>
 
+Regresar a la consola y seleccionar el botón de Actions y Create Image:
 
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/swpeqd31r61j0vk/1_create_ami_20b.png?dl=0" alt="createimage15" heigth="500" width="500">
+</p>
 
+En esta ventana rellenar los campos con la información siguiente:
 
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/jmumsjc6sclrqjg/1_create_ami_21.png?dl=0" alt="createimage16" heigth="500" width="500">
+</p>
 
+Aparecerá la ventana siguiente en la que registramos el id de la AMI creada si deseamos y damos Close:
 
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ukxbcnywdy27tez/1_create_ami_22.png?dl=0" alt="createimage17" heigth="500" width="500">
+</p>
 
+Nos dirigimos a la sección de AMI y debería de aparecer la imagen con un status pending o available:
 
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/dv0y5s8hyzgtuqo/1_create_ami_23.png?dl=0" alt="createimage18" heigth="500" width="500">
+</p>
 
+También podemos ir a la sección de snapshot para revisar que también se creó:
 
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/w1uwje9kjgx0fwh/1_create_ami_24.png?dl=0" alt="createimage19" heigth="500" width="500">
+</p>
 
+Una vez creada la AMI y su snapshot podemos regresar a Instances y en el botón de Actions seleccionar Instance State, Terminate:
 
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/erkp3ua15dgxw5n/1_create_ami_25.png?dl=0" alt="createimage20" heigth="500" width="500">
+</p>
 
-
-
+Y en la ventana de pregunta de Terminate Instances, dar Yes, Terminate
 
 
 
