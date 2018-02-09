@@ -385,10 +385,10 @@ Dar Create Autoscaling Group:
 <img src="https://dl.dropboxusercontent.com/s/9nsx4wcocjhv6sp/autoscaling_launch_11.png?dl=0" alt="launchnodos10" heigth="500" width="500">
 </p>
 
-Elegir AMI de Ubuntu 16.04
+Elegir AMI de OpenMPI que se creó en el paso 6:
 
 <p align="center">
-<img src="https://dl.dropboxusercontent.com/s/ffvas35f577xgnf/10_ubuntu_ami_aws.png?dl=0" alt="launchnodos11" heigth="500" width="500">
+<img src="https://dl.dropboxusercontent.com/s/56e9q3dt4azmf27/2_autoscaling_2.png?dl=0" alt="launchnodos11" heigth="500" width="500">
 </p>
 
 Usamos máquinas **t2.small** para los nodos:
@@ -410,7 +410,7 @@ En Advanced Details colocamos lo siguiente para el **User data**:
 ```
 #!/bin/bash
 region=us-west-2
-dns_efs=fs-f239925b.efs.us-west-2.amazonaws.com
+dns_efs=fs-b29d3c1b.efs.us-west-2.amazonaws.com
 name_instance=conabio-node
 apt-get update
 mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 $dns_efs:/ /carpeta_compartida
@@ -420,3 +420,9 @@ aws ec2 create-tags --resources $INSTANCE_ID --tag Key=Name,Value=$name_instance
 service ssh start
 chmod -R gou+wrx /carpeta_compartida
 ```
+
+Elegimos la opción Assign a public IP address to every instance
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/z1tyr3k768nbesq/2_autoscaling_5.png?dl=0" alt="launchnodos15" heigth="500" width="500">
+</p>
