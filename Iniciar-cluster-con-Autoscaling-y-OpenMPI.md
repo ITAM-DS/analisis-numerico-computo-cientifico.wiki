@@ -437,4 +437,32 @@ Damos Review y luego create launch configuration y aparecerá la siguiente panta
 <img src="https://dl.dropboxusercontent.com/s/6veuoqza0dsjxi6/2_autoscaling_9b.png?dl=0" alt="launchnodos19" heigth="500" width="500">
 </p>
 
+después de unos segundos aparecerá la pantalla de creación del Autoscaling Group:
 
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/zvi0lkz3jsr1lbj/autoscaling_group_1.png?dl=0" alt="groupnodos1" heigth="500" width="500">
+</p>
+
+Llenamos las celdas con la siguiente información, queremos 3 instancias para los nodos trabajadores:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ygo0r11quafu2du/autoscaling_group_2.png?dl=0" alt="groupnodos2" heigth="500" width="500">
+</p>
+
+Damos siguiente para el paso 2 en el que dejamos el default:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/aobt4vfjk35jopx/autoscaling_group_3.png?dl=0" alt="groupnodos3" heigth="500" width="500">
+</p>
+
+Dejamos el default en el paso 3:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/b6c483li4vd7932/autoscaling_group_4.png?dl=0" alt="groupnodos4" heigth="500" width="500">
+</p>
+
+En el paso 4 llenamos las celdas con la siguiente información:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/7yz30omonxgkp5g/2_autoscaling_14.png?dl=0" alt="groupnodos5" heigth="500" width="500">
+</p>
