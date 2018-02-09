@@ -717,3 +717,34 @@ Al dar view result debería aparecer:
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/81huyvp64ef1ea6/3_rcmmd_7.png?dl=0" alt="groupnodos13" heigth="500" width="500">
 </p>
+
+
+# Pruebas de lanzamientos
+
+Hacer ssh a la instancia de master y realizar lo siguiente:
+
+## Crear directorio ejemplos con la instrucción:
+
+```
+$mkdir -p /carpeta_compartida/openmpi/ejemplos/
+```
+
+
+## Crear llave de tutorial-key.pem (nano + chmod) en la ruta de /home/ubuntu
+
+## Pruebas de ejecución:
+
+```
+dir_ompi=$(which mpicc|sed -n 's/\(.*\)\/bin\/mpicc/\1/p')
+
+ruta_ompi=/carpeta_compartida/openmpi
+
+mpirun --prefix $dir_ompi -n 1 -H nodo1 $ruta_ompi/ejemplos/hello_clase.out
+
+mpirun --prefix $dir_ompi -n 2 -H master,nodo1 $ruta_ompi/ejemplos/hello_clase.out
+
+mpirun --prefix $dir_ompi -machinefile $ruta_ompi/hosts -n 2 $ruta_ompi/ejemplos/hello_clase.out
+
+mpirun --prefix $dir_ompi -machinefile $ruta_ompi/hosts -n 2 $ruta_ompi/ejemplos/trapecio_compuesto_mpi.out
+```
+
