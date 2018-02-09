@@ -440,3 +440,10 @@ Elegimos el security group creado:
 <img src="https://dl.dropboxusercontent.com/s/22ktwlnqzn9psk2/2_autoscaling_7b.png?dl=0" alt="launchnodos17" heigth="500" width="500">
 </p>
 
+Damos Review y luego create launch configuration y aparecerá la siguiente pantalla en la que elegimos la key pair y damos check en la caja:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/6veuoqza0dsjxi6/2_autoscaling_9b.png?dl=0" alt="launchnodos19" heigth="500" width="500">
+</p>
+
+
