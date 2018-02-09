@@ -303,9 +303,9 @@ dar Create role
 <img src="https://dl.dropboxusercontent.com/s/nzb6ox28zwm08ts/role_8.png?dl=0" alt="attach6" heigth="500" width="500">
 </p>
 
-# 7. AutoScaling. 
+# 6. AutoScaling. 
 
-## 7.1 Crear una key-pair para conectarse a las instancias
+## 6.1 Crear una key-pair para conectarse a las instancias
 
 Ir a servicio EC2:
 
@@ -350,13 +350,13 @@ Crear una carpeta tutorial_aws en la máquina local y poner el archivo tutorial_
 </p>
 
 
-## 7.2 Crear imagen de OpenMPI
+## 6.2 Crear imagen de OpenMPI
 
 Ir a Instances, launch instance:
 
 
 
-## 7.3 Crear nodos de OpenMPI
+## 6.3 Crear nodos de OpenMPI
 
 Ir al servicio de Autoscaling de Launch Configurations:
 
@@ -370,7 +370,7 @@ Dar Create Autoscaling Group:
 <img src="https://dl.dropboxusercontent.com/s/qrlfh8j4su7731q/autoscaling_launch_10.png?dl=0" alt="launchnodos9" heigth="500" width="500">
 </p>
 
-## 7.3.1 Crear un Launch Configuration para los nodos de trabajo.
+## 6.3.1 Crear un Launch Configuration para los nodos de trabajo.
 
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/9nsx4wcocjhv6sp/autoscaling_launch_11.png?dl=0" alt="launchnodos10" heigth="500" width="500">
@@ -501,7 +501,7 @@ Podemos seleccionar una de ellas para ver sus características:
 
 Si queremos hacer un login a esta instancia, recordamos la Ipv4 DNS pública y damos click en el botón de Connect para desde una terminal hacer chmod y ssh.
 
-# 9 RunCommand
+# 7 RunCommand
 
 Elegimos en EC2 el servicio:
 
