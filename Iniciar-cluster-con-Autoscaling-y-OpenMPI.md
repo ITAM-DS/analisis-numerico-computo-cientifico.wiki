@@ -374,5 +374,9 @@ Dar Create Autoscaling Group:
 <img src="https://dl.dropboxusercontent.com/s/9nsx4wcocjhv6sp/autoscaling_launch_11.png?dl=0" alt="launchnodos10" heigth="500" width="500">
 </p>
 
-Elegir AMI 
+Elegir AMI de Ubuntu 16.04
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ffvas35f577xgnf/10_ubuntu_ami_aws.png?dl=0" alt="launchnodos11" heigth="500" width="500">
+</p>
 
