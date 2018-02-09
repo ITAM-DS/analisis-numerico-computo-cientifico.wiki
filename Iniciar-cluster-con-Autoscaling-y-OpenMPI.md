@@ -421,7 +421,7 @@ chmod -R gou+wrx /carpeta_compartida
 <img src="https://dl.dropboxusercontent.com/s/3uqc3erv9greeqk/1_create_ami_6.png?dl=0" alt="createimage6" heigth="500" width="500">
 </p>
 
-Dar Next y elegir 15 gb de size:
+Dar Next y elegir 15 gb de size: **(este size es útil para este tutorial, modificar de acuerdo al caso de cada persona)**
 
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/z5osbddj3u1y78y/1_create_ami_7.png?dl=0" alt="createimage7" heigth="500" width="500">
@@ -684,9 +684,9 @@ Seleccionamos AWS Run Shell Script:
 
 Elegimos una instancia (cualquiera), colocar **1 en Execute** y lo siguiente en commands: 
 
-**(modificar las variables de key_pem, region, name_instance, type_value de acuerdo al caso de cada persona)**
+**(Modificar las variables de key_pem, region, name_instance, type_value, slots de acuerdo al caso de cada persona)**
 
-**La variable type_value es el Tag que se utilizó en la configuración del Autoscaling group, Key, Value**
+**La variable type_value es el Tag que se utilizó en la configuración del Autoscaling group, Key, Value y la variable slots determina el número de cores a utilizar en cada nodo**
 
 ```
 #!/bin/bash
