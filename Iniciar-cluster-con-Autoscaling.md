@@ -1,4 +1,4 @@
-Levantar un clúster con **Autoscaling**, **Elastic File System** y creación de **role** y **políticas** para  ejecución de comandos en los nodos trabajadores en **Amazon Web Services**. 
+Levantar un clúster con **Autoscaling**, **Elastic File System** y creación de **role** y **políticas** para  ejecución de comandos en los nodos trabajadores en **Amazon Web Services** con **OpenMPI**. 
 
 Consola de Amazon Web Services.
 
