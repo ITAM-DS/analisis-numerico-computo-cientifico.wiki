@@ -522,11 +522,8 @@ Elegimos una instancia (cualquiera), colocar 1 en Execute y lo siguiente:
 <img src="https://dl.dropboxusercontent.com/s/nbd17d1xcditwo8/3_rcmmd_5.png?dl=0" alt="groupnodos13" heigth="500" width="500">
 </p>
 
+Al dar view result debería aparecer:
 
-
-
-
-
-
-
-
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/81huyvp64ef1ea6/3_rcmmd_7.png?dl=0" alt="groupnodos13" heigth="500" width="500">
+</p>
