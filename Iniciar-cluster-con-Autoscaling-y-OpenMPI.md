@@ -391,10 +391,10 @@ Elegir AMI de OpenMPI que se creó en el paso 6:
 <img src="https://dl.dropboxusercontent.com/s/56e9q3dt4azmf27/2_autoscaling_2.png?dl=0" alt="launchnodos11" heigth="500" width="500">
 </p>
 
-Usamos máquinas **t2.small** para los nodos:
+Usamos máquinas **t2.medium** para los nodos:
 
 <p align="center">
-<img src="https://dl.dropboxusercontent.com/s/u38fsz349l1rjyr/autoscaling_launch_13.png?dl=0" alt="launchnodos12" heigth="500" width="500">
+<img src="https://dl.dropboxusercontent.com/s/g32f83cxgsghofx/2_autoscaling_3.png?dl=0" alt="launchnodos12" heigth="500" width="500">
 </p>
 
 En el paso 3 llenamos las celdas con la siguiente información:
@@ -426,3 +426,17 @@ Elegimos la opción Assign a public IP address to every instance
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/z1tyr3k768nbesq/2_autoscaling_5.png?dl=0" alt="launchnodos15" heigth="500" width="500">
 </p>
+
+Damos siguiente y llenamos con:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ya4dxpsrxoirlgw/2_autoscaling_6.png?dl=0" alt="autnodos16" heigth="500" width="500">
+</p>
+
+
+Elegimos el security group creado:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/22ktwlnqzn9psk2/2_autoscaling_7b.png?dl=0" alt="launchnodos17" heigth="500" width="500">
+</p>
+
