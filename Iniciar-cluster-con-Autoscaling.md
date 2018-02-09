@@ -312,4 +312,67 @@ dar Create role
 <img src="https://dl.dropboxusercontent.com/s/nzb6ox28zwm08ts/role_8.png?dl=0" alt="attach6" heigth="500" width="500">
 </p>
 
+# 7. AutoScaling. 
+
+Ir a servicio EC2:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/eblwhn8a5k787yl/autoscaling_launch_1.png?dl=0" alt="launchnodos1" heigth="500" width="500">
+</p>
+
+Ir a Key Pairs en las opciones:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/1tr42qj45rxlltv/autoscaling_launch_2.png?dl=0" alt="launchnodos2" heigth="100" width="100">
+</p>
+
+Dar Create Key Pair:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/46ciq5ohh0qmfg3/autoscaling_launch_3.png?dl=0" alt="launchnodos3" heigth="500" width="500">
+</p>
+
+Escribir el nombre tutorial_key:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/pvp42na1ho0pdfq/autoscaling_launch_4.png?dl=0" alt="launchnodos4" heigth="500" width="500">
+</p>
+
+Al dar Create se descargará un archivo con extensión .pem:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/2brscrxqcso0ybo/autoscaling_launch_5.png?dl=0" alt="launchnodos5" heigth="500" width="500">
+</p>
+
+Tendremos una nueva Key Pair:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/866bej42rkqbf54/autoscaling_launch_6.png?dl=0" alt="launchnodos6" heigth="500" width="500">
+</p>
+
+Crear una carpeta tutorial_aws en la máquina local y poner el archivo tutorial_key.pem en esta carpeta:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/gh4peqksfxggiq9/autoscaling_launch_7.png?dl=0" alt="launchnodos7" heigth="500" width="500">
+</p>
+
+Ir al servicio de Autoscaling de Launch Configurations:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/1lcbo6a3rh1gj7a/autoscaling_launch_9.png?dl=0" alt="launchnodos8" heigth="500" width="500">
+</p>
+
+Dar Create Autoscaling Group:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/qrlfh8j4su7731q/autoscaling_launch_10.png?dl=0" alt="launchnodos9" heigth="500" width="500">
+</p>
+
+## 7.1 Crear un Launch Configuration para los nodos de trabajo.
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/9nsx4wcocjhv6sp/autoscaling_launch_11.png?dl=0" alt="launchnodos10" heigth="500" width="500">
+</p>
+
+Elegir AMI 
 
