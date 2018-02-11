@@ -187,7 +187,7 @@ Entramos a la página: checkip.amazonaws.com para ver nuestra IP y añadirla a l
 <img src="https://dl.dropboxusercontent.com/s/ephk7z8uejdckdk/sg_9.png?dl=0" alt="sg8" heigth="500" width="500">
 </p>
 
-Añadimos valores hasta tener la tabla:
+Añadimos valores hasta tener la tabla: (**Ojo: las reglas de All -TCP o UDP- y de NFS deben establecerse sólo para el security group creado, usen el ID de éste, para este tutorial es: sg-09828b73.**)
 
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/jtcvy0i3i5tu7xg/security_groups_openmpi.png?dl=0" alt="sg11" heigth="500" width="500">
