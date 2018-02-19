@@ -734,7 +734,7 @@ $mkdir -p /carpeta_compartida/openmpi/ejemplos/
 
 ## Pruebas de ejecución:
 
-Los programas de C se pueden obtener de [ejemplos](ITAM-DS/analisis-numerico-computo-cientifico/C/extensiones_a_C/MPI/openMPI/ejemplos/1_send_receive_broadcast_reduce). A continuación sólo se presentan los `.out`:
+Los programas de C se pueden obtener de [ejemplos](https://github.com/ITAM-DS/analisis-numerico-computo-cientifico/tree/master/C/extensiones_a_C/MPI/openMPI/ejemplos/1_send_receive_broadcast_reduce). A continuación sólo se presentan los `.out`:
 
 ```
 inst_ompi=$(which mpicc|sed -n 's/\(.*\)\/bin\/mpicc/\1/p')
