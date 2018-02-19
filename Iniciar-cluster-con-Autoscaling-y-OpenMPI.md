@@ -734,17 +734,19 @@ $mkdir -p /carpeta_compartida/openmpi/ejemplos/
 
 ## Pruebas de ejecución:
 
+Los programas de C se pueden obtener de [ejemplos](/C/extensiones_a_C/MPI/openMPI/ejemplos/1_send_receive_broadcast_reduce). A continuación sólo se presentan los `.out`:
+
 ```
-dir_ompi=$(which mpicc|sed -n 's/\(.*\)\/bin\/mpicc/\1/p')
+inst_ompi=$(which mpicc|sed -n 's/\(.*\)\/bin\/mpicc/\1/p')
 
 ruta_ompi=/carpeta_compartida/openmpi
 
-mpirun --prefix $dir_ompi -n 1 -H nodo1 $ruta_ompi/ejemplos/hello_clase.out
+mpirun --prefix $inst_ompi -n 1 -H nodo1 $ruta_ompi/ejemplos/hello_clase.out
 
-mpirun --prefix $dir_ompi -n 2 -H master,nodo1 $ruta_ompi/ejemplos/hello_clase.out
+mpirun --prefix $inst_ompi -n 2 -H master,nodo1 $ruta_ompi/ejemplos/hello_clase.out
 
-mpirun --prefix $dir_ompi -machinefile $ruta_ompi/hosts -n 2 $ruta_ompi/ejemplos/hello_clase.out
+mpirun --prefix $inst_ompi -machinefile $ruta_ompi/hosts -n 2 $ruta_ompi/ejemplos/hello_clase.out
 
-mpirun --prefix $dir_ompi -machinefile $ruta_ompi/hosts -n 2 $ruta_ompi/ejemplos/trapecio_compuesto_mpi.out
+mpirun --prefix $inst_ompi -machinefile $ruta_ompi/hosts -n 2 $ruta_ompi/ejemplos/trapecio_compuesto_mpi.out
 ```
 
