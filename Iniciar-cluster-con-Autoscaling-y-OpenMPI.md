@@ -762,6 +762,6 @@ mpirun --prefix $inst_ompi -machinefile $ruta_ompi/hosts -n 2 $ruta_ompi/ejemplo
 <img src="https://dl.dropboxusercontent.com/s/ejlp3a033lv06s4/autoscaling_group_10.png?dl=0" alt="groupnodos10" heigth="500" width="500">
 </p>
 
-* Cada vez que se conectan a una red wifi, deben actualizar los security groups en la regla de ssh de acuerdo a su ip que obtienen de: http://checkip.amazonaws.com/
+* Cada vez que se conectan a una red wifi y desean hacer log in a sus instancias, deben actualizar los security groups en la regla de ssh de acuerdo a su ip que obtienen de: http://checkip.amazonaws.com/
 
-* Si terminan las instancias colocando en el servicio de Autoscaling el valor Desired = 0 y en otro tiempo quieren volver a levantar un clúster sólo hay que colocar Desired = 5 (por ejemplo, o el número de instancias que ustedes deseen) y repetir el paso 7 de este tutorial "RunCommand".
+* Si terminan las instancias colocando en el servicio de Autoscaling el valor Desired = 0 y en otro tiempo quieren volver a levantar un clúster, sólo hay que colocar Desired = 5 (por ejemplo, o el número de instancias que ustedes deseen) y repetir el paso 7 de este tutorial "RunCommand".
