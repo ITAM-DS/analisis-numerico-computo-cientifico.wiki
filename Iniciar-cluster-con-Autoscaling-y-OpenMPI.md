@@ -754,8 +754,14 @@ mpirun --prefix $inst_ompi -machinefile $ruta_ompi/hosts -n 2 $ruta_ompi/ejemplo
 mpirun --prefix $inst_ompi -machinefile $ruta_ompi/hosts -n 2 $ruta_ompi/ejemplos/trapecio_compuesto_mpi.out
 ```
 
-Para terminar a las instancias ir al servicio de Autoscaling y colocar en Desired 0:
+# 8. Puntos a tomar en cuenta:
+
+* Para terminar a las instancias ir al servicio de Autoscaling y colocar en Desired 0:
 
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/ejlp3a033lv06s4/autoscaling_group_10.png?dl=0" alt="groupnodos10" heigth="500" width="500">
 </p>
+
+* Cada vez que se conectan a una red wifi, deben actualizar los security groups en la regla de ssh de acuerdo a su ip que obtienen de: http://checkip.amazonaws.com/
+
+* Si terminan las instancias colocando en el servicio de Autoscaling el valor Desired = 0 y en otro tiempo quieren volver a levantar un clúster sólo hay que colocar Desired = 5 (por ejemplo, o el número de instancias que ustedes deseen) y repetir el paso 7 de este tutorial "RunCommand".
