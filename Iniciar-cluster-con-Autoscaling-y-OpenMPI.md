@@ -462,6 +462,10 @@ Seleccionar el Public DNS de esta instancia para conectarse a ella:
 (Recordar que es necesario el tutorial-key.pem y que tenga un chmod 400)
 
 ```
+$chmod 400 tutorial-key.pem
+```
+
+```
 $ssh -i tutorial-key.pem ubuntu@<public DNS>
 ```
 Debería de aparecer una pantalla en la terminal similar a la siguiente:
