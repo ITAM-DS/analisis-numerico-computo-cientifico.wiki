@@ -716,6 +716,48 @@ echo -e "master slots=$slots" > /carpeta_compartida/openmpi/hosts
 <img src="https://dl.dropboxusercontent.com/s/nbd17d1xcditwo8/3_rcmmd_5.png?dl=0" alt="groupnodos13" heigth="500" width="500">
 </p>
 
+Observa que el bash script anterior:
+
+* Identificará con nombre tutorial-master en la instancia que se ejecute tal script.
+
+* Creará en la ruta **/carpeta_compartida/openmpi/** el archivo **hosts** que contendrá aquellas instancias encargadas de ejecutar programas de openMPI y el número de slots, en este caso 1:
+
+```
+master slots=1
+nodo1 slots=1
+nodo2 slots=1
+nodo3 slots=1
+```
+
+Modificar este archivo de acuerdo al caso de cada persona.
+
+* En la ruta **/carpeta_compartida/openmpi/** se encuentra el archivo **private_ips_nodes.txt** que contiene las IP privadas de cada instancia.
+
+* En la ruta **/home/ubuntu/.ssh/** de cada instancia se encuentra el archivo **config** que contiene información del tipo:
+
+```
+Host master
+Hostname <ip de master>
+User ubuntu
+IdentityFile /home/ubuntu/tutorial-key.pem
+StrictHostKeyChecking no
+Host nodo1
+Hostname <ip de nodo1>
+User ubuntu
+IdentityFile /home/ubuntu/tutorial-key.pem
+StrictHostKeyChecking no
+Host nodo2
+Hostname <ip de nodo2>
+User ubuntu
+IdentityFile /home/ubuntu/tutorial-key.pem
+StrictHostKeyChecking no
+Host nodo3
+Hostname <ip de nodo3>
+User ubuntu
+IdentityFile /home/ubuntu/tutorial-key.pem
+StrictHostKeyChecking no
+```
+
 Al dar view result debería aparecer:
 
 <p align="center">
@@ -750,16 +792,14 @@ ruta_ompi=/carpeta_compartida/openmpi
 #prueba local de ejecución:
 mpirun --prefix $inst_ompi $ruta_ompi/ejemplos/hello_clase.out 
 
-#prueba de ejecución en nodo1: (asumiento existe un nodo1)
+#prueba de ejecución en nodo1: 
 mpirun --prefix $inst_ompi -n 1 -H nodo1 $ruta_ompi/ejemplos/hello_clase.out
 
 #prueba de ejecución 2 procesos en master y nodo1:
 mpirun --prefix $inst_ompi -n 2 -H master,nodo1 $ruta_ompi/ejemplos/hello_clase.out
 
 #prueba de ejecución 3 procesos de acuerdo al contenido del archivo $ruta_ompi/hosts:
-
 mpirun --prefix $inst_ompi -machinefile $ruta_ompi/hosts -n 3 $ruta_ompi/ejemplos/hello_clase.out
-
 mpirun --prefix $inst_ompi -machinefile $ruta_ompi/hosts -n 3 $ruta_ompi/ejemplos/trapecio_compuesto_mpi.out
 ```
 
