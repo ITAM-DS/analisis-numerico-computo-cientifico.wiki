@@ -588,7 +588,7 @@ Elegimos la opción Assign a public IP address to every instance
 <img src="https://dl.dropboxusercontent.com/s/z1tyr3k768nbesq/2_autoscaling_5.png?dl=0" alt="launchnodos15" heigth="500" width="500">
 </p>
 
-Damos siguiente y llenamos con:
+Damos siguiente y llenamos con: **(Podemos modificar el size de 15 gb, para el tutorial es suficiente 15gb)**
 
 <p align="center">
 <img src="https://dl.dropboxusercontent.com/s/ya4dxpsrxoirlgw/2_autoscaling_6.png?dl=0" alt="autnodos16" heigth="500" width="500">
