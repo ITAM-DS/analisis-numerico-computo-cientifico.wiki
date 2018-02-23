@@ -723,7 +723,7 @@ Al dar view result debería aparecer:
 </p>
 
 
-# Pruebas de lanzamientos
+# 8. Pruebas de lanzamientos
 
 Hacer ssh a la instancia de master y realizar lo siguiente:
 
@@ -754,7 +754,7 @@ mpirun --prefix $inst_ompi -machinefile $ruta_ompi/hosts -n 2 $ruta_ompi/ejemplo
 mpirun --prefix $inst_ompi -machinefile $ruta_ompi/hosts -n 2 $ruta_ompi/ejemplos/trapecio_compuesto_mpi.out
 ```
 
-# 8. Puntos a tomar en cuenta:
+# 9. Puntos a tomar en cuenta:
 
 * Para terminar a las instancias ir al servicio de Autoscaling y colocar en Desired 0:
 
