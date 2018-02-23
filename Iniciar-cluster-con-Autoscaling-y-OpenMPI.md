@@ -747,13 +747,20 @@ inst_ompi=$(which mpicc|sed -n 's/\(.*\)\/bin\/mpicc/\1/p')
 
 ruta_ompi=/carpeta_compartida/openmpi
 
+#prueba local de ejecución:
+mpirun --prefix $inst_ompi $ruta_ompi/ejemplos/hello_clase.out 
+
+#prueba de ejecución en nodo1: (asumiento existe un nodo1)
 mpirun --prefix $inst_ompi -n 1 -H nodo1 $ruta_ompi/ejemplos/hello_clase.out
 
+#prueba de ejecución 2 procesos en master y nodo1:
 mpirun --prefix $inst_ompi -n 2 -H master,nodo1 $ruta_ompi/ejemplos/hello_clase.out
 
-mpirun --prefix $inst_ompi -machinefile $ruta_ompi/hosts -n 2 $ruta_ompi/ejemplos/hello_clase.out
+#prueba de ejecución 3 procesos de acuerdo al contenido del archivo $ruta_ompi/hosts:
 
-mpirun --prefix $inst_ompi -machinefile $ruta_ompi/hosts -n 2 $ruta_ompi/ejemplos/trapecio_compuesto_mpi.out
+mpirun --prefix $inst_ompi -machinefile $ruta_ompi/hosts -n 3 $ruta_ompi/ejemplos/hello_clase.out
+
+mpirun --prefix $inst_ompi -machinefile $ruta_ompi/hosts -n 3 $ruta_ompi/ejemplos/trapecio_compuesto_mpi.out
 ```
 
 # 9. Puntos a tomar en cuenta:
