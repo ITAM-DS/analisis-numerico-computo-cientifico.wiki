@@ -733,7 +733,7 @@ Modificar este archivo de acuerdo al caso de cada persona.
 
 * En la ruta **/carpeta_compartida/openmpi/** se encuentra el archivo **private_ips_nodes.txt** que contiene las IP privadas de cada instancia.
 
-* En la ruta **/home/ubuntu/.ssh/** de cada instancia se encuentra el archivo **config** que contiene información del tipo:
+* En la ruta **/home/ubuntu/.ssh/** de la instancia en la que se ejecutó el RunCommand se encuentra el archivo **config** que contiene información del tipo:
 
 ```
 Host master
