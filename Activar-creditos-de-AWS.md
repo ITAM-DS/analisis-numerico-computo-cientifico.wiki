@@ -7,7 +7,7 @@
 ### Seleccionar `Student`
 
 <p align="center">
-<img src="https://dl.dropboxusercontent.com/s/5rllzzdgjagm6c3/a.png?dl=0" alt="a" heigth="400" width="400">
+<img src="https://dl.dropboxusercontent.com/s/5rllzzdgjagm6c3/a.png?dl=0" alt="a" heigth="700" width="700">
 </p>
 
 
