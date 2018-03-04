@@ -1,4 +1,4 @@
-Gracias a Liz y Patricio por las siguientes instrucciones :)
+Gracias a Patricio y Liz por las siguientes instrucciones :)
 
 "Cuenta AWS MCD (si ya tienes una cuenta personal)"
 
