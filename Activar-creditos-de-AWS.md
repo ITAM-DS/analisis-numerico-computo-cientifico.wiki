@@ -1,6 +1,6 @@
 Gracias a Patricio y Liz por las siguientes instrucciones :)
 
-"Cuenta AWS MCD (si ya tienes una cuenta personal)"
+**Cuenta AWS MCD (si ya tienes una cuenta personal)**
 
 ### Acceder al link: https://www.awseducate.com/Application
 
