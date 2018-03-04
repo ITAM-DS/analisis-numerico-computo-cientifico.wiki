@@ -42,7 +42,7 @@
 ### Verificas el correo con el link que te mandan
 
 <p align="center">
-<img src="https://dl.dropboxusercontent.com/s/rpqq4bshfda3lh7/verify.png?dl=0" alt="thx_verify" heigth="1500" width="1500">
+<img src="https://dl.dropboxusercontent.com/s/rpqq4bshfda3lh7/verify.png?dl=0" alt="thx_verify" heigth="700" width="700">
 </p>
 
 ### Verás algo así
