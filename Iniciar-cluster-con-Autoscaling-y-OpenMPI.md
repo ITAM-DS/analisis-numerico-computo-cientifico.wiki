@@ -391,19 +391,18 @@ name_instance=tutorial-node
 dns_efs=fs-f239925b.efs.us-west-2.amazonaws.com
 apt-get update
 apt-get install -y awscli nfs-common openssh-server git htop build-essential nano
-pushd /tmp
 wget https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/debian_amd64/amazon-ssm-agent.deb
 dpkg -i amazon-ssm-agent.deb
-popd
 systemctl enable amazon-ssm-agent
+mkdir -p /carpeta_compartida/
 mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 $dns_efs:/ /carpeta_compartida
+mkdir -p /carpeta_compartida/openmpi/
 INSTANCE_ID=$(curl -s http://169.254.169.254/latest/meta-data/instance-id)
 PUBLIC_IP=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)
 aws ec2 create-tags --resources $INSTANCE_ID --tag Key=Name,Value=$name_instance-$PUBLIC_IP --region=$region
 service ssh start
 file_ompi=$(wget https://www.open-mpi.org/software/ompi/v3.0/downloads/ -q -O -|grep -m 1 .tar.gz|sed -n 's/.*"\(openmpi.*\)".*/\1/;p')
 dir_ompi=$(basename -s ".tar.gz" $file_ompi)
-mkdir -p /carpeta_compartida/openmpi/
 #OPENMPI:
 if [ ! -d "/home/ubuntu/openmpi/$dir_ompi" ]; then 
 mkdir -p /home/ubuntu/openmpi
