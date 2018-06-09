@@ -1,0 +1,352 @@
+Levantar un clúster con **Autoscaling**, **Elastic File System** y creación de **role** y **políticas** para  ejecución de comandos en los nodos trabajadores en **Amazon Web Services** con **OpenMPI**. 
+
+Consola de Amazon Web Services.
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/nolc5odu5d8vnch/consola_AWS.png?dl=0" alt="console_image" heigth="400" width="400">
+</p>
+
+tutorial_user y contraseña:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/z89fividz98d5gt/consola_AWS_2.png?dl=0" alt="console_image2" heigth="400" width="400">
+</p>
+
+Políticas que el administrador de la cuenta debe otorgar al tutorial_user.
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/y9i8ug6l525ytrf/permisos_tutorial_user.png?dl=0" alt="permisos" heigth="500" width="500">
+</p>
+
+Región en la que se trabajará
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/pa2fdlrk0wtue5t/regiones.png?dl=0" alt="region" heigth="500" width="500">
+</p>
+
+# 1. Configuración de la vpc
+
+Seleccionar VPC en la lista de servicios de AWS:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/e780u1exwbe9mk2/vpc_1.png?dl=0" alt="vpc1" heigth="500" width="500">
+</p>
+
+VPC Dashboard:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/5szfurnp78uhyet/vpc_2.png?dl=0" alt="vpc2" heigth="500" width="500">
+</p>
+
+Start VPC Wizard, elegir VPC with a Single Public Subnet:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/hibmhj8gj2rb35y/vpc_3.png?dl=0" alt="vpc3" heigth="500" width="500">
+</p>
+
+Escribir nombre vpc_tutorial y subnet_tutorial y dar Create VPC:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/wwm6y8m1cu3tapq/vpc_4.png?dl=0" alt="vpc4" heigth="500" width="500">
+</p>
+
+Esperar a su finalización:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/i9s2br65nnduas8/vpc_5.png?dl=0" alt="vpc5" heigth="500" width="500">
+</p>
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/8gkvbrehawih4pd/vpc_10.png?dl=0" alt="vpc6" heigth="500" width="500">
+</p>
+
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/tz121p9x58p9j1n/vpc_11.png?dl=0" alt="vpc7" heigth="500" width="500">
+</p>
+
+Dar ok:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/gfwu8tkx77glcpp/vpc_12.png?dl=0" alt="vpc8" heigth="500" width="500">
+</p>
+
+Elegir Subnets en el lado izquierdo:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/rsfr6xvcmerwxoc/vpc_13.png?dl=0" alt="vpc9" heigth="500" width="500">
+</p>
+
+Aparecerán la lista de subnets:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/kxmfn8piycvcbzh/vpc_14.png?dl=0" alt="vpc10" heigth="500" width="500">
+</p>
+
+Ver por ejemplo el Route Table:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/gu5xb1wjm7467yy/vpc_15.png?dl=0" alt="vpc11" heigth="500" width="500">
+</p>
+
+# 2. Configuración de subnet pública.
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/k6pu90uc258a7ws/subnet_1.png?dl=0" alt="vpc12" heigth="500" width="500">
+</p>
+
+Llenar campos para Create Subnet:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ur1sbidl33arijc/subnet_2.png?dl=0" alt="vpc13" heigth="500" width="500">
+</p>
+
+Esperar a la creación:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/y3f7av15tsv142b/subnet_3.png?dl=0" alt="vpc14" heigth="500" width="500">
+</p>
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/u404yoc6hlpx6lc/subnet_4.png?dl=0" alt="vpc15" heigth="500" width="500">
+</p>
+
+Verificar que subnet_2_tutorial tenga la misma Route table que la subnet_tutorial:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/wkwb5dx965b7po3/subnet_5.png?dl=0" alt="subnet1" heigth="500" width="500">
+</p>
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/c5hb6uwdunmerk2/subnet_6.png?dl=0" alt="subnet2" heigth="500" width="500">
+</p>
+
+Hacemos Edit y cambiamos si no es así:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/xwn665q0v0mkqsn/subnet_7.png?dl=0" alt="subnet3" heigth="500" width="500">
+</p>
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/vcbugeh1zrr306l/subnet_8.png?dl=0" alt="subnet4" heigth="500" width="500">
+</p>
+
+Damos Save y esperamos:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/g0vxatf2wpr99uk/subnet_9.png?dl=0" alt="subnet5" heigth="500" width="500">
+</p>
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ltta9f5qmwfyx9o/subnet_10.png?dl=0" alt="subnet6" heigth="500" width="500">
+</p>
+
+# 3. Security group.
+
+Seleccionamos Security Groups:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/tw1mf5n7840gtuy/sg_1.png?dl=0" alt="sg1" heigth="500" width="500">
+</p>
+
+Create Security Group:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/gff2wuh6jmr2pz9/sg_2.png?dl=0" alt="sg2" heigth="500" width="500">
+</p>
+
+Llenamos los campos:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/612rjplt88kb7af/sg_4.png?dl=0" alt="sg3" heigth="500" width="500">
+</p>
+
+Creamos y esperamos:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/4ub6spyj98czcdt/sg_5.png?dl=0" alt="sg4" heigth="500" width="500">
+</p>
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/t45nc4f8hgwkjpi/sg_6.png?dl=0" alt="sg5" heigth="500" width="500">
+</p>
+
+Seleccionamos Inbound Rules y damos Edit:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/2hle7u6gcwjylbi/sg_7.png?dl=0" alt="sg6" heigth="500" width="500">
+</p>
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/38f3phnfub0tsvb/sg_8.png?dl=0" alt="sg7" heigth="500" width="500">
+</p>
+
+Entramos a la página: checkip.amazonaws.com para ver nuestra IP y añadirla a la tabla:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ephk7z8uejdckdk/sg_9.png?dl=0" alt="sg8" heigth="500" width="500">
+</p>
+
+Añadimos valores hasta tener la tabla: (**Ojo: las reglas de All -TCP o UDP- y de NFS deben establecerse sólo para el security group creado, usen el ID de éste, para este tutorial es: sg-09828b73.**)
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/jtcvy0i3i5tu7xg/security_groups_openmpi.png?dl=0" alt="sg11" heigth="500" width="500">
+</p>
+
+En Outbund Rules revisar que se tenga:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/4sv2j7zzeprcpsu/sg_13.png?dl=0" alt="sg12" heigth="500" width="500">
+</p>
+
+
+# 4. Elastic File System
+
+Elegimos el servicio de EFS:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/u0djp6zflp0bh1r/efs_2.png?dl=0" alt="efs1" heigth="500" width="500">
+</p>
+
+Elegimos Create:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/27r6vk9i0zva69q/efs_3.png?dl=0" alt="efs2" heigth="500" width="500">
+</p>
+
+Elegimos vpc_tutorial, subnet_tutorial, subnet_2_tutorial:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/qhtz2i1bmkj3gwy/efs_5.png?dl=0" alt="efs3" heigth="500" width="500">
+</p>
+
+En el mount targets elegimos security_group_tutorial para ambas subnets:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/0t9yykjd6l1teki/efs_8.png?dl=0" alt="efs4" heigth="500" width="500">
+</p>
+
+Configuraciones adicionales: **(el max I/O no es necesario para propósitos de este tutorial, pero es una opción útil para producción)**
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/1h21vme9gweqynu/efs_10.png?dl=0" alt="efs5" heigth="500" width="500">
+</p>
+
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/5s0r93y8jr96f47/efs_11.png?dl=0" alt="efs6" heigth="500" width="500">
+</p>
+
+Review and create:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/7deia0kyie7kczv/efs_13.png?dl=0" alt="efs7" heigth="500" width="500">
+</p>
+
+Una vez creado tenemos la pantalla:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/8x3mlv7wox0js3e/efs_15.png?dl=0" alt="efs8" heigth="500" width="500">
+</p>
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/eqj12o41w9b4fpo/efs_16.png?dl=0" alt="efs9" heigth="500" width="500">
+</p>
+
+Recordar el **DNS name**:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/1qvqs7equ9fyqfp/efs_17.png?dl=0" alt="efs10" heigth="500" width="500">
+</p>
+
+# 5. Role y políticas
+
+Seleccionar servicio IAM:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ih2agn048uacwtl/policy_1.png?dl=0" alt="poli_elip1" heigth="500" width="500">
+</p>
+
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/vlxwpfdov95pg2b/policy_2.png?dl=0" alt="poli_elip2" heigth="500" width="500">
+</p>
+
+Seleccionar Roles y Create New Role:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/lhlb7azgdnyeoxl/role_3.png?dl=0" alt="attach2" heigth="500" width="500">
+</p>
+
+Seleccionar Amazon EC2:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/7n4sqc4ybmhkb5q/role_4.png?dl=0" alt="attach3" heigth="500" width="500">
+</p>
+
+Dar click en Attach Policy y seleccionar AmazonEC2FullAccess y AmazonEC2RoleforSSM:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/q8hdhkv8gjpg0cd/role_10.png?dl=0" alt="attach8" heigth="500" width="500">
+</p>
+
+
+Llenar campos:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/zijxsn09e0ym4w0/role_7.png?dl=0" alt="attach5" heigth="500" width="500">
+</p>
+
+dar Create role 
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/nzb6ox28zwm08ts/role_8.png?dl=0" alt="attach6" heigth="500" width="500">
+</p>
+
+# 6. Crear una key-pair para conectarse a las instancias. 
+
+## 6.1 Crear una key-pair
+
+Ir a servicio EC2:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/eblwhn8a5k787yl/autoscaling_launch_1.png?dl=0" alt="launchnodos1" heigth="500" width="500">
+</p>
+
+Ir a Key Pairs en las opciones:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/1tr42qj45rxlltv/autoscaling_launch_2.png?dl=0" alt="launchnodos2" heigth="100" width="100">
+</p>
+
+Dar Create Key Pair:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/46ciq5ohh0qmfg3/autoscaling_launch_3.png?dl=0" alt="launchnodos3" heigth="500" width="500">
+</p>
+
+Escribir el nombre tutorial_key:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/pvp42na1ho0pdfq/autoscaling_launch_4.png?dl=0" alt="launchnodos4" heigth="500" width="500">
+</p>
+
+Al dar Create se descargará un archivo con extensión .pem:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/2brscrxqcso0ybo/autoscaling_launch_5.png?dl=0" alt="launchnodos5" heigth="500" width="500">
+</p>
+
+Tendremos una nueva Key Pair:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/866bej42rkqbf54/autoscaling_launch_6.png?dl=0" alt="launchnodos6" heigth="500" width="500">
+</p>
+
+Crear una carpeta tutorial_aws en la máquina local y poner el archivo tutorial_key.pem en esta carpeta:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/gh4peqksfxggiq9/autoscaling_launch_7.png?dl=0" alt="launchnodos7" heigth="500" width="500">
+</p>
+
+
