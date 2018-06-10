@@ -422,6 +422,502 @@ Dar click en Attach Policy y seleccionar AmazonEC2FullAccess y AmazonEC2RoleforS
 <img src="https://dl.dropboxusercontent.com/s/8bb1bd1d7k004sv/role_11.png?dl=0" alt="attach9" heigth="500" width="500">
 </p>
 
+
+## 13.1 Crear un Launch Configuration para los nodos de trabajo.
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/9nsx4wcocjhv6sp/autoscaling_launch_11.png?dl=0" alt="launchnodos10" heigth="500" width="500">
+</p>
+
+Elegir AMI de Ubuntu 16.04:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ffvas35f577xgnf/10_ubuntu_ami_aws.png?dl=0" alt="launchnodos11" heigth="500" width="500">
+</p>
+
+Usamos máquinas **t2.small** para los nodos:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/u38fsz349l1rjyr/autoscaling_launch_13.png?dl=0" alt="launchnodos12" heigth="500" width="500">
+</p>
+
+En el paso 3 llenamos las celdas con la siguiente información:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/b0uvwgs9982ez8w/autoscaling_launch_14.png?dl=0" alt="launchnodos13" heigth="500" width="500">
+</p>
+
+En Advanced Details colocamos lo siguiente para el **User data**:
+Escribir el DNS de EFS **fs-b29d3c1b.efs.us-west-2.amazonaws.com**, el public DNS de master que involucra la Elastic IP 52.33.110.254: **ec2-52-33-110-254.us-west-2.compute.amazonaws.com** y recordar que se encuentra en **us-west-2** en lo siguiente:
+
+```
+#!/bin/bash
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+apt-get update
+apt-cache policy docker-ce
+apt-get install -y docker-ce awscli nfs-common openssh-server git htop
+service docker start
+pushd /tmp
+wget https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/debian_amd64/amazon-ssm-agent.deb
+dpkg -i amazon-ssm-agent.deb
+popd
+systemctl enable amazon-ssm-agent
+mkdir /LUSTRE
+mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 fs-b29d3c1b.efs.us-west-2.amazonaws.com:/ /LUSTRE
+chmod -R gou+wrx /LUSTRE
+INSTANCE_ID=$(curl -s http://169.254.169.254/latest/meta-data/instance-id)
+PUBLIC_IP=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)
+PUBLIC_HOSTNAME=$(curl -s http://169.254.169.254/latest/meta-data/public-hostname)
+echo "LUSTRE mount works in $PUBLIC_HOSTNAME!" > /LUSTRE/mount_test.txt
+aws ec2 create-tags --resources $INSTANCE_ID --tag Key=Name,Value=conabio-node-$PUBLIC_IP --region=us-west-2
+export DEBIAN_FRONTEND=noninteractive
+apt-get install -q -y openssh-server gridengine-client gridengine-exec
+service ssh start
+echo "ec2-52-33-110-254.us-west-2.compute.amazonaws.com" > /var/lib/gridengine/default/common/act_qmaster
+```
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ilzbzt7a4cthda0/10_launch_configuration_nodos_user_data.png?dl=0" alt="launchnodos14" heigth="500" width="500">
+</p>
+
+Elegimos la opción Assign a public IP address to every instance:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/k2zubjnq7c6f89z/autoscaling_launch_16.png?dl=0" alt="launchnodos15" heigth="500" width="500">
+</p>
+
+Damos siguiente y dejamos el default en este paso:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/65kwn2z6sg15v8o/autoscaling_launch_17.png?dl=0" alt="autnodos16" heigth="500" width="500">
+</p>
+
+Elegimos el security group creado:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/bbvzljmmax2l55h/11_autoscaling_launch_security_group_nodos.png?dl=0" alt="launchnodos17" heigth="500" width="500">
+</p>
+
+Damos Review:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/b3v4e453vczldal/10_launch_config_nodos_review.png?dl=0" alt="launchnodos18" heigth="500" width="500">
+</p>
+
+Dar Create launch configuration y aparecerá la siguiente pantalla en la que elegimos la key pair y damos check en la caja:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/0353omid37mh2uk/10_launch_config_nodos_acknowledge.png?dl=0" alt="launchnodos19" heigth="500" width="500">
+</p>
+
+Esperamos:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/vj0aae7skguy5s3/autoscaling_launch_21.png?dl=0" alt="launchnodos20" heigth="500" width="500">
+</p>
+
+después de unos segundos aparecerá la pantalla de creación del Autoscaling Group:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/zvi0lkz3jsr1lbj/autoscaling_group_1.png?dl=0" alt="groupnodos1" heigth="500" width="500">
+</p>
+
+Llenamos las celdas con la siguiente información, queremos 3 instancias para los nodos trabajadores y queremos que se inicien las instancias en más de una subnet:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ygo0r11quafu2du/autoscaling_group_2.png?dl=0" alt="groupnodos2" heigth="500" width="500">
+</p>
+
+Damos siguiente para el paso 2 en el que dejamos el default:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/aobt4vfjk35jopx/autoscaling_group_3.png?dl=0" alt="groupnodos3" heigth="500" width="500">
+</p>
+
+Dejamos el default en el paso 3:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/b6c483li4vd7932/autoscaling_group_4.png?dl=0" alt="groupnodos4" heigth="500" width="500">
+</p>
+
+En el paso 4 llenamos las celdas con la siguiente información: **Key** es **Type** y **Value** es **Node**
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/7657vaqhnjbrz10/11_autoscaling_group_nodos_key_value.png?dl=0" alt="groupnodos5" heigth="500" width="500">
+</p>
+
+Damos Review:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/urwj05mjdjvln9l/autoscaling_group_6.png?dl=0" alt="groupnodos6" heigth="500" width="500">
+</p>
+
+Damos Create Auto Scaling group:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/rurbd4vq5jkw2r8/autoscaling_group_7.png?dl=0" alt="groupnodos7" heigth="500" width="500">
+</p>
+
+Y debemos obtener:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/fgl4k57nvistz8p/autoscaling_group_8.png?dl=0" alt="groupnodos8" heigth="500" width="500">
+</p>
+
+Damos Close y regresamos a la ventana del AutoScaling Group:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/z6xw70118ft05sg/autoscaling_group_9.png?dl=0" alt="groupnodos9" heigth="500" width="500">
+</p>
+
+Si quisiéramos modificar el número de instancias damos en Edit y modificamos los valores en Desired, Min o Max; el valor de Desired es el número de instancias que se levantarán:
+
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ejlp3a033lv06s4/autoscaling_group_10.png?dl=0" alt="groupnodos10" heigth="500" width="500">
+</p>
+
+Elegimos Instances en las opciones del lado izquierdo de EC2:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/96l3lwd9w8fa81e/autoscaling_group_11.png?dl=0" alt="groupnodos11" heigth="500" width="500">
+</p>
+
+Y observamos que tenemos 3 instancias corriendo:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/17kpikg37zwd8hf/autoscaling_group_12.png?dl=0" alt="groupnodos12" heigth="500" width="500">
+</p>
+
+Podemos seleccionar una de ellas para ver sus características:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/oyoxxhwb168kpco/autoscaling_group_13.png?dl=0" alt="groupnodos13" heigth="500" width="500">
+</p>
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ugq0n7w0uccr9i5/autoscaling_group_14.png?dl=0" alt="groupnodos14" heigth="500" width="500">
+</p>
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/rkj6w41bdwmjij5/autoscaling_group_15.png?dl=0" alt="groupnodos15" heigth="500" width="500">
+</p>
+
+Si queremos hacer un login a esta instancia, recordamos la Ipv4 DNS pública:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/e2i5zk392cxqv3p/autoscaling_group_16.png?dl=0" alt="groupnodos16" heigth="500" width="500">
+</p>
+
+En una terminal de la máquina local nos dirigimos hacia la carpeta que contiene el archivo pem:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/fv7knkqy250ltfr/autoscaling_group_17.png?dl=0" alt="groupnodos17" heigth="500" width="500">
+</p>
+
+Ejecutamos los comandos:
+
+```
+$chmod 400 tutorial_key.pem
+```
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/68t090e6bpeyt07/autoscaling_group_18.png?dl=0" alt="groupnodos18" heigth="500" width="500">
+</p>
+
+```
+$ssh -i tutorial_key.pem ubuntu@ec2-52-38-139-96.us-west-2.compute.amazonaws.com
+```
+
+Damos yes
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/cvnhte36zb36xtz/11_autoscaling_nodos_login1.png?dl=0" alt="groupnodos19" heigth="500" width="500">
+</p>
+
+Y debemos obtener:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/zz3n7l9zar7ihtw/11_autoscaling_nodos_login2.png?dl=0" alt="groupnodos20" heigth="500" width="500">
+</p>
+
+Una vez en la instancia podemos ejecutar los siguientes comandos para verificar que la configuración está correcta:
+
+```
+$cat /var/lib/gridengine/default/common/act_qmaster
+```
+el cual debe de resultar en: **ec2-52-33-110-254.us-west-2.compute.amazonaws.com**
+
+```
+$sudo systemctl status amazon-ssm-agent
+```
+
+```
+$ls -lh /LUSTRE/
+```
+
+## 13.2 Launch configuration para instancia master.
+
+Elegimos Launch configurations en el servicio de EC2:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/t74qfpsvth4xfc9/autoscaling_launch_1.png?dl=0" alt="launchmaster1" heigth="500" width="500">
+</p>
+
+Elegimos Create launch configuration:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/0hr50678afthrv6/autoscaling_launch_2.png?dl=0" alt="launchmaster2" heigth="500" width="500">
+</p>
+
+Elegimos la AMI de Ubuntu 16.04:
+
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ffvas35f577xgnf/10_ubuntu_ami_aws.png?dl=0" alt="launchnodos11" heigth="500" width="500">
+</p>
+
+Para la instancia de master elegimos t2.micro:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/bmpcx872x7wwj7l/autoscaling_launch_4.png?dl=0" alt="launchmaster4" heigth="500" width="500">
+</p>
+
+Llenamos los campos siguientes con la información:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/xp19p7azc8sgp5o/autoscaling_launch_5.png?dl=0" alt="launchmaster5" heigth="500" width="500">
+</p>
+
+En Advanced Details colocamos en el User data modificando el DNS de EFS **fs-b29d3c1b.efs.us-west-2.amazonaws.com**, la Allocation ID de la Elastic IP: **eipalloc-36c4160b**, se eligieron nodos con Key **Type** y Value **Node** y recordar que se encuentra en **us-west-2** y todos están en la región **us-west-2a** en lo siguiente:
+
+```
+#!/bin/bash
+pushd /tmp
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+# Adding docker repository.
+add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+apt-get update
+apt-cache policy docker-ce
+apt-get install -y docker-ce awscli nfs-common openssh-server openjdk-8-jre xsltproc apache2 git htop
+service docker start
+service ssh start
+wget https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/debian_amd64/amazon-ssm-agent.deb
+dpkg -i amazon-ssm-agent.deb
+popd
+systemctl enable amazon-ssm-agent
+INSTANCE_ID=$(curl -s http://169.254.169.254/latest/meta-data/instance-id)
+aws ec2 associate-address --instance-id $INSTANCE_ID --allocation-id eipalloc-36c4160b --region us-west-2
+mkdir /LUSTRE
+mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 fs-b29d3c1b.efs.us-west-2.amazonaws.com:/ /LUSTRE
+chmod -R gou+wrx /LUSTRE
+echo "LUSTRE mount works in $INSTANCE_ID!" > /LUSTRE/mount_test.txt
+mkdir -p /var/run/sshd
+echo 'root:madmex' | chpasswd
+sed -i 's/PermitRootLogin without-password/PermitRootLogin yes/' /etc/ssh/sshd_config
+
+echo "<VirtualHost *:80>
+    ServerAdmin webmaster@localhost
+    DocumentRoot /var/www/
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    # Possible values include: debug, info, notice, warn, error, crit,
+    # alert, emerg.
+    LogLevel warn
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+    <Directory /var/www/qstat>
+            Options +ExecCGI
+            AddHandler cgi-script .cgi
+               DirectoryIndex qstat.cgi
+    </Directory>
+</VirtualHost>
+# vim: syntax=apache ts=4 sw=4 sts=4 sr noet" > /etc/apache2/sites-available/000-default.conf
+
+git clone https://github.com/styv/webqstat.git /var/www/qstat
+sed -i '/tools/s/./#./' /var/www/qstat/config.sh
+a2enmod cgid
+service apache2 start
+service ssh start
+PUBLIC_IP=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)
+PUBLIC_HOSTNAME=$(curl -s http://169.254.169.254/latest/meta-data/public-hostname)
+aws ec2 create-tags --resources $INSTANCE_ID --tag Key=Name,Value=conabio-master-$PUBLIC_IP --region=us-west-2
+#install gridengine
+export DEBIAN_FRONTEND=noninteractive
+apt-get install -q -y gridengine-client gridengine-exec gridengine-master
+/etc/init.d/gridengine-master restart
+service apache2 restart
+qconf -as $HOSTNAME
+qconf -am ubuntu
+
+#this needs to be executed for registering nodes:
+echo -e "group_name @allhosts\nhostlist NONE" > /LUSTRE/host_group_sge.txt
+qconf -Ahgrp /LUSTRE/host_group_sge.txt
+echo -e "qname                 miqueue.q\nhostlist              NONE\nseq_no                0\nload_thresholds       np_load_avg=1.75\nsuspend_thresholds    NONE\nnsuspend              1\nsuspend_interval      00:05:00\npriority              0\nmin_cpu_interval      00:05:00\nprocessors            UNDEFINED\nqtype                 BATCH INTERACTIVE\nckpt_list             NONE\npe_list               make\nrerun                 FALSE\nslots                 1\ntmpdir                /tmp\nshell                 /bin/csh\nprolog                NONE\nepilog                NONE\nshell_start_mode      posix_compliant\nstarter_method        NONE\nsuspend_method        NONE\nresume_method         NONE\nterminate_method      NONE\nnotify                00:00:60\nowner_list            NONE\nuser_lists            NONE\nxuser_lists           NONE\nsubordinate_list      NONE\ncomplex_values        NONE\nprojects              NONE\nxprojects             NONE\ncalendar              NONE\ninitial_state         default\ns_rt                  INFINITY\nh_rt                  INFINITY\ns_cpu                 INFINITY\nh_cpu                 INFINITY\ns_fsize               INFINITY\nh_fsize               INFINITY\ns_data                INFINITY\nh_data                INFINITY\ns_stack               INFINITY\nh_stack               INFINITY\ns_core                INFINITY\nh_core                INFINITY\ns_rss                 INFINITY\nh_rss                 INFINITY\ns_vmem                INFINITY\nh_vmem                INFINITY" > /LUSTRE/queue_name_sge.txt
+qconf -Aq /LUSTRE/queue_name_sge.txt
+qconf -aattr queue hostlist @allhosts miqueue.q
+qconf -aattr queue slots "2" miqueue.q
+aws ec2 describe-instances --region=us-west-2 --filter Name=tag:Type,Values=Node --query 'Reservations[].Instances[].PrivateDnsName' |grep compute| cut -d'"' -f2 > /LUSTRE/nodes.txt
+/bin/sh -c 'for ip in $(cat /LUSTRE/nodes.txt);do qconf -as $ip;done'
+/bin/sh -c 'for ip in $(cat /LUSTRE/nodes.txt);do echo "hostname $ip \nload_scaling NONE\ncomplex_values NONE\nuser_lists NONE \nxuser_lists NONE\nprojects NONE\nxprojects NONE\nusage_scaling NONE\nreport_variables NONE " > /LUSTRE/ips_nodos_format_sge.txt; qconf -Ae /LUSTRE/ips_nodos_format_sge.txt ; qconf -aattr hostgroup hostlist $ip @allhosts ;done'
+```
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/61ztk2xhi5xmoyq/12_launch_configuration_master_user_data.png?dl=0" alt="launchmaster6" heigth="500" width="500">
+</p>
+
+Elegimos Assign a public IP address to every instance:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/vvklj4abvbm5ldq/autoscaling_launch_7.png?dl=0" alt="launchmaster7" heigth="500" width="500">
+</p>
+
+Elegimos el default:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/5fik1n91jndh5m4/autoscaling_launch_8.png?dl=0" alt="launchmaster8" heigth="500" width="500">
+</p>
+
+Seleccionamos el security group creado:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/8d7laqs26t37q5h/12_autoscaling_launch_security_group_master.png?dl=0" alt="launchmaster9" heigth="500" width="500">
+</p>
+
+Dar en Review:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ovkm0n46uj6vmo0/12_launch_config_master_review.png?dl=0" alt="launchmaster10" heigth="500" width="500">
+</p>
+
+Al dar en Create launch configuration aparecerá la siguiente pantalla en la que elegimos el key-pair y damos check en la caja:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/9a1pjescvb4dj7v/12_launch_config_master_acknowledge.png?dl=0" alt="launchmaster11" heigth="500" width="500">
+</p>
+
+Damos en Create Autoscaling Group using this launch configuration:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/1flx7nij39ajrdz/autoscaling_launch_12.png?dl=0" alt="launchmaster11" heigth="500" width="500">
+</p>
+
+y llenamos los campos con lo siguiente, escribimos que deseamos iniciar con una instancia:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/920tkbexootko31/autoscaling_group_13.png?dl=0" alt="groupmaster1" heigth="500" width="500">
+</p>
+
+Para los pasos 2 y 3 seleccionamos el default:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/jxgjz19df42wgue/autoscaling_group_14.png?dl=0" alt="groupmaster2" heigth="500" width="500">
+</p>
+
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/m80f4dbrzonpp8p/autoscaling_group_15.png?dl=0" alt="groupmaster3" heigth="500" width="500">
+</p>
+
+
+En el cuarto paso llenamos los campos como sigue:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/rktkm52jl4c0h81/13_autoscaling_group_master_key_value.png?dl=0" alt="groupmaster4" heigth="500" width="500">
+</p>
+
+Damos Review:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/38thlu3f5ck618b/autoscaling_group_17.png?dl=0" alt="groupmaster5" heigth="500" width="500">
+</p>
+
+Seleccionamos Create Auto Scaling group y aparecerá la pantalla:
+
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/4j1euvlwdaxcfht/autoscaling_group_19.png?dl=0" alt="groupmaster6" heigth="500" width="500">
+</p>
+
+Al dar Close aparecerá en la lista el autoscaling group creado:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/rwtbq5dhmmkk7e0/autoscaling_group_20.png?dl=0" alt="groupmaster7" heigth="500" width="500">
+</p>
+
+Seleccionamos Instances en el lado izquierdo:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/noyfvgrweznwr85/autoscaling_group_21.png?dl=0" alt="groupmaster8" heigth="500" width="500">
+</p>
+
+Observaremos la instancia master que deberá iniciarse por completo después de un tiempo y podemos ver algunas propiedades:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/yxfkydtswqpwqum/autoscaling_group_22.png?dl=0" alt="groupmaster9" heigth="500" width="500">
+</p>
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/7imsf0l5psgyj1t/autoscaling_group_23.png?dl=0" alt="groupmaster10" heigth="500" width="500">
+</p>
+
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/fi03gppu4vr928n/autoscaling_group_24.png?dl=0" alt="groupmaster11" heigth="500" width="500">
+</p>
+
+# 14. Log in a instancia master.
+
+Recordamos la Ipv4 public DNS del master:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/q16cfqilz2ozy6q/conf_sge_master_1.png?dl=0" alt="loginmaster1" heigth="500" width="500">
+</p>
+
+En la carpeta en la que tenemos el archivo con extensión pem en la terminal:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/89zdghkn5txjlpv/conf_sge_master_2.png?dl=0" alt="loginmaster2" heigth="500" width="500">
+</p>
+
+Ejecutamos el comando:
+
+```
+$ssh -i tutorial_key.pem ubuntu@ec2-52-33-110-254.us-west-2.compute.amazonaws.com
+```
+
+y damos yes.
+
+En la instancia podemos ejecutar los siguientes comandos para verificar que todo está configurado de forma correcta:
+
+```
+$ls -lh /LUSTRE/
+```
+
+```
+$cat /LUSTRE/nodes.txt
+```
+
+Podemos listar el bucket tutorial-s3-oregon de s3 (esto también es posible realizar en los nodos)
+
+```
+$aws s3 ls s3://tutorial-s3-oregon
+```
+
+Si vamos a la página  **http://ec2-52-33-110-254.us-west-2.compute.amazonaws.com:8083/qstat/** podemos ver el servicio web de gridengine:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/y53gupvvf7avcve/run_command_master_12.png?dl=0" alt="loginmaster32" heigth="500" width="500">
+</p>
+
+Seleccionar el Queue Overview para ver la queue creada en el momento del launch de la instancia master:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/eii3od5f28ns5hz/run_command_master_13.png?dl=0" alt="loginmaster33" heigth="500" width="500">
+</p>
+
+obsérvese que el state dice **au** de las tres instancias.
+
+
 # 14. Log in a instancia master.
 
 Recordamos la Ipv4 public DNS del master:
