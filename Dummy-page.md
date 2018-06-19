@@ -21,6 +21,56 @@ La política con nombre ```launchInstance``` permite a los users lanzar una inst
 }
 ```
 
+# 4. Security Group para la Base de datos
+
+En el servicio de VPC:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/puaxtsl2t606z9g/3b_sg_db1.png?dl=0" alt="sgdb1" heigth="500" width="500">
+</p>
+
+Elegimos Security Group:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/ut9f3nhdon7fu8e/3b_sg_db2.png?dl=0" alt="sgdb2" heigth="100" width="100">
+</p>
+
+Seleccionamos Create Security Group:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/sv48lrx3djg7cky/3b_sg_db3.png?dl=0" alt="sgdb3" heigth="500" width="500">
+</p>
+
+Llenamos los campos como sigue:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/d62vfnsdhhg3mit/3b_sg_db4.png?dl=0" alt="sgdb4" heigth="500" width="500">
+</p>
+
+Esperamos la creación del security group:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/d9eeyf34816gdh9/3b_sg_db5.png?dl=0" alt="sgdb5" heigth="500" width="500">
+</p>
+
+Seleccionamos la pestaña de Inbound Rules:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/zctjemgpcamy5sd/3b_sg_db6.png?dl=0" alt="sgdb6" heigth="500" width="500">
+</p>
+
+Elegimos Edit y añadimos en los campos lo siguiente:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/zt7zs6lp9tfja2p/3b_sg_db7.png?dl=0" alt="sgdb7" heigth="500" width="500">
+</p>
+
+Hasta tener:
+
+<p align="center">
+<img src="https://dl.dropboxusercontent.com/s/2t06zu1wqml4ftb/3b_sg_db8.png?dl=0" alt="sgdb8" heigth="500" width="500">
+</p>
+
 # 5. Subnet group para la Base de datos
 
 Elegimos el servicio RDS:
