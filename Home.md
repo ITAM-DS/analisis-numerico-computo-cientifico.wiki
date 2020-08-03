@@ -6,7 +6,7 @@ Welcome to the analisis-numerico-computo-cientifico wiki!
 
 Videos para configuración de servicios básicos de AWS:
 
-**Parte 1 dividida en tres videos de aprox 1 hr cada uno:**
+**Parte 1 dividida en tres videos de aprox 40 min - 1 hr cada uno:**
 
 [primer video](https://www.youtube.com/watch?v=ZWrQ2vhlfvs&t=128s)
 
