@@ -1,8 +1,8 @@
 Welcome to the analisis-numerico-computo-cientifico wiki!
 
-Para instrucciones de cómo activar los créditos de Amazon Web Services para personas inscritas en la maestría de ciencia de datos del ITAM, dar click [aquí](https://github.com/ITAM-DS/analisis-numerico-computo-cientifico/wiki/0.Activar-creditos-de-AWS)
+### Para instrucciones de cómo activar los créditos de Amazon Web Services para personas inscritas en la maestría de ciencia de datos del ITAM, dar click [aquí](https://github.com/ITAM-DS/analisis-numerico-computo-cientifico/wiki/0.Activar-creditos-de-AWS)
 
-Para videos de configuraciones de servicios básicos e instalación de herramientas útiles:
+### Para videos de configuraciones de servicios básicos e instalación de herramientas útiles:
 
 Videos para configuración de servicios básicos de AWS:
 
@@ -10,15 +10,15 @@ Videos para configuración de servicios básicos de AWS:
 
 [primer video](https://www.youtube.com/watch?v=ZWrQ2vhlfvs&t=128s)
 
-https://www.youtube.com/watch?v=UXP0bp4ocLE
+[segundo video](https://www.youtube.com/watch?v=UXP0bp4ocLE)
 
-https://www.youtube.com/watch?v=imL_GgZoREs
+[tercer video](https://www.youtube.com/watch?v=imL_GgZoREs)
 
 
 **Parte 2 dividida en tres videos de aprox 40 min - 1 hr cada uno:**
 
-https://youtu.be/1mEzfMYC9uo
+[primer video](https://youtu.be/1mEzfMYC9uo)
 
-https://youtu.be/VdLcaz1rIos (hasta el min 14)
+[segundo video](https://youtu.be/VdLcaz1rIos)
 
-https://youtu.be/KGusfdWzP5Q 
+[tercer video](https://youtu.be/KGusfdWzP5Q)
