@@ -2,7 +2,7 @@ Welcome to the analisis-numerico-computo-cientifico wiki!
 
 ### Para instrucciones de cómo activar los créditos de Amazon Web Services para personas inscritas en la maestría de ciencia de datos del ITAM, dar click [aquí](https://github.com/ITAM-DS/analisis-numerico-computo-cientifico/wiki/0.Activar-creditos-de-AWS)
 
-### Hubo una actualización en los términos y condiciones del programa AWS Educate desde el segundo semestre de 2019. Dar click [aquí](https://github.com/ITAM-DS/analisis-numerico-computo-cientifico/wiki/0.1Activar-creditos-de-AWS-(update)) para la nueva forma de activar los créditos de AWS. Ver la lista de servicios disponibles en [/AWS_Educate_Starter_Accounts_and_AWS_Services](https://s3.amazonaws.com/awseducate-starter-account-services/AWS_Educate_Starter_Accounts_and_AWS_Services.pdf) y observar que se debe elegir la región Virginia (us-east-1).
+### Hubo una actualización en los términos y condiciones del programa AWS Educate desde el segundo semestre de 2019. Dar click [aquí](https://github.com/ITAM-DS/analisis-numerico-computo-cientifico/wiki/0.1Activar-creditos-de-AWS-(update)) para la nueva forma de activar los créditos de AWS. Ver la lista de servicios disponibles en [AWS_Educate_Starter_Accounts_and_AWS_Services](https://s3.amazonaws.com/awseducate-starter-account-services/AWS_Educate_Starter_Accounts_and_AWS_Services.pdf) y observar que se debe elegir la región Virginia (us-east-1).
 
 ### Para videos de configuraciones de servicios básicos e instalación de herramientas útiles:
 
