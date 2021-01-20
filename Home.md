@@ -10,7 +10,7 @@ Welcome to the analisis-numerico-computo-cientifico wiki!
 ### Dar click [aquí](https://github.com/ITAM-DS/analisis-numerico-computo-cientifico/wiki/0.1Activar-creditos-de-AWS-(update)) para la nueva forma de activar los créditos de AWS. Ver la lista de servicios disponibles en [AWS_Educate_Starter_Accounts_and_AWS_Services](https://s3.amazonaws.com/awseducate-starter-account-services/AWS_Educate_Starter_Accounts_and_AWS_Services.pdf), [AWS Services Supported with AWS Educate Starter Account updated October 2020](https://awseducate-starter-account-services.s3.amazonaws.com/AWS_Educate_Starter_Account_Services_Supported.pdf) y observar que se debe elegir la región Virginia (us-east-1) para acceso a los servicios si la cuenta es AWS Educate Starter Account. Para revisar acerca del Educate Starter Account y Free Tier ver: [pregunta en AWS](https://forums.aws.amazon.com/thread.jspa?messageID=913856&tstart=0)
 
 
-### Para una lista de actividades que ayudan a iniciar en la nube ver [awseducatehandson](http://awseducatehandson.s3-website-us-east-1.amazonaws.com/#/)
+### Para una lista de actividades que ayudan a iniciar en la nube ver [awseducatehandson](http://awseducatehandson.s3-website-us-east-1.amazonaws.com/#/) (requiere una cuenta Educate)
 
 ### Para videos de configuraciones de servicios básicos e instalación de herramientas útiles:
 
