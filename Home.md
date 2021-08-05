@@ -22,7 +22,7 @@ Videos para configuración de servicios básicos de AWS:
 
 **Parte 1 dividida en tres videos de aprox 40 min - 1 hr cada uno:**
 
-[primer video](https://www.youtube.com/watch?v=ZWrQ2vhlfvs&t=128s)
+[primer video](https://www.youtube.com/watch?v=ZWrQ2vhlfvs&t=128s) en el caso de que las cuentas hayan sido creadas por su prof iniciar a ver el video desde el min 7
 
 [segundo video](https://www.youtube.com/watch?v=UXP0bp4ocLE)
 
