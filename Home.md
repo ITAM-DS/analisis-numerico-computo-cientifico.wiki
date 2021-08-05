@@ -4,9 +4,11 @@ Welcome to the analisis-numerico-computo-cientifico wiki!
 
 ## Ver la lista de servicios disponibles en [AWS_Educate_Starter_Accounts_and_AWS_Services](https://s3.amazonaws.com/awseducate-starter-account-services/AWS_Educate_Starter_Accounts_and_AWS_Services.pdf), [AWS Services Supported with AWS Educate Starter Account updated October 2020](https://awseducate-starter-account-services.s3.amazonaws.com/AWS_Educate_Starter_Account_Services_Supported.pdf)
 
+## Para revisar acerca del Educate Starter Account y Free Tier ver: [pregunta en AWS](https://forums.aws.amazon.com/thread.jspa?messageID=913856&tstart=0)
+
 ## Las cuentas de AWS Educate o Academy las crea su prof por invitación.
 
-## La región Virginia (us-east-1) es la región a utilizar si la cuenta es AWS Educate Starter Account o de Academy. Para revisar acerca del Educate Starter Account y Free Tier ver: [pregunta en AWS](https://forums.aws.amazon.com/thread.jspa?messageID=913856&tstart=0)
+## La región Virginia (us-east-1) es la región a utilizar si la cuenta es AWS Educate Starter Account o de Academy.
 
 ## Para una lista de actividades que ayudan a iniciar en la nube ver [awseducatehandson](http://awseducatehandson.s3-website-us-east-1.amazonaws.com/#/) (requiere una cuenta Educate)
 
