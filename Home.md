@@ -4,11 +4,12 @@ Welcome to the analisis-numerico-computo-cientifico wiki!
 
 ## Ver el siguiente [video](https://awseducateawsaccess.s3.amazonaws.com/AWS+Access+Options+1080.mp4) para diferencias entre la cuenta AWS Educate Starter Account y AWS Account
 
-## Ver la lista de servicios disponibles en [AWS_Educate_Starter_Accounts_and_AWS_Services](https://s3.amazonaws.com/awseducate-starter-account-services/AWS_Educate_Starter_Accounts_and_AWS_Services.pdf), [AWS Services Supported with AWS Educate Starter Account updated October 2020](https://awseducate-starter-account-services.s3.amazonaws.com/AWS_Educate_Starter_Account_Services_Supported.pdf)
+## Ver la lista de servicios disponibles en [AWS Services Supported with AWS Educate Starter Account updated October 2020](https://awseducate-starter-account-services.s3.amazonaws.com/AWS_Educate_Starter_Account_Services_Supported.pdf)
 
 ## Para revisar acerca del Educate Starter Account y Free Tier ver: [pregunta en AWS](https://forums.aws.amazon.com/thread.jspa?messageID=913856&tstart=0)
 
 ## Para una lista de actividades que ayudan a iniciar en la nube ver [awseducatehandson](http://awseducatehandson.s3-website-us-east-1.amazonaws.com/#/) (requiere una cuenta Educate)
+
 
 # Información general
 
