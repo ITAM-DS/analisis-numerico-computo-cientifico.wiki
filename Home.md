@@ -10,6 +10,7 @@ Welcome to the analisis-numerico-computo-cientifico wiki!
 
 ## Para una lista de actividades que ayudan a iniciar en la nube ver [awseducatehandson](http://awseducatehandson.s3-website-us-east-1.amazonaws.com/#/) (requiere una cuenta Educate)
 
+## Para conectarse a una instancia de EC2 desde una máquina Windows ver [1.3-Conectarse-a-una-instancia-de-EC2-desde-Windows](https://github.com/ITAM-DS/analisis-numerico-computo-cientifico/wiki/1.3-Conectarse-a-una-instancia-de-EC2-desde-Windows)
 
 # Información general
 
