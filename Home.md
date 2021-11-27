@@ -18,6 +18,8 @@ Welcome to the analisis-numerico-computo-cientifico wiki!
 
 ## La región Virginia (us-east-1) es la región a utilizar si la cuenta es AWS Educate Starter Account o de Academy.
 
+## Para información sobre AWS Academy: [1.5.AWS-Academy](https://github.com/ITAM-DS/analisis-numerico-computo-cientifico/wiki/1.5.AWS-Academy)
+
 ## Para videos de configuraciones de servicios básicos e instalación de herramientas útiles:
 
 Videos para configuración de servicios básicos de AWS:
